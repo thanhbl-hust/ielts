@@ -23,6 +23,7 @@ Website tĩnh: tải đề PDF và xem lời giải. **Không có chức năng l
 | `tools/check-data.js` | Kiểm tra dữ liệu (Node, không cần cài gì) |
 | `tools/pdf.py` | Cắt trang, chụp ảnh trang, lấy lớp chữ OCR (Python + pymupdf) |
 | `tools/fixtures/all-types.js` | Đề mẫu tự viết, có đủ mọi dạng câu hỏi |
+| `.github/workflows/deploy.yml` | Push lên `main` → kiểm tra dữ liệu → deploy GitHub Pages. Repo public: không commit gì riêng tư |
 
 ## Dữ liệu một đề
 

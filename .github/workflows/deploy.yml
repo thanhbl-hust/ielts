@@ -1,0 +1,47 @@
+# Kiểm tra dữ liệu đề, rồi đưa trang lên GitHub Pages mỗi khi push lên main.
+# Bước deploy tự bỏ qua khi repo chưa bật Pages (Settings → Pages → Source: GitHub Actions).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Kiểm tra dữ liệu đề
+        run: |
+          node tools/check-data.js
+          node tools/check-data.js tools/fixtures/all-types.js
+      # Chỉ đưa lên những file trang web cần; không có tools/, CLAUDE.md, README.md.
+      - name: Gom file của trang
+        run: |
+          mkdir _site
+          cp -r index.html solution.html assets data _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

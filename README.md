@@ -23,13 +23,11 @@ Muốn nút tải hoạt động như trên mạng thì chạy một server nh�
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-## Đưa lên GitHub Pages
+## GitHub Pages
 
-1. Đẩy code lên nhánh `main`.
-2. Vào **Settings → Pages**. Ở mục *Build and deployment*, chọn **Deploy from a branch**, nhánh **main**, thư mục **/ (root)**, rồi bấm **Save**.
-3. Đợi khoảng một phút, trang sẽ có ở `https://<user>.github.io/<repo>/`.
+Trang chạy ở https://thanhbl-hust.github.io/ielts/. Mỗi lần push lên `main`, GitHub Actions (`.github/workflows/deploy.yml`) kiểm tra dữ liệu đề rồi tự cập nhật trang. Dữ liệu có lỗi thì trang cũ được giữ nguyên.
 
-**Đọc trước khi bật:** trang GitHub Pages ai có đường dẫn cũng xem được, kể cả khi repo là private. Tài khoản GitHub miễn phí còn phải chuyển repo sang public mới bật được Pages. Xem thêm mục Bản quyền bên dưới.
+Nếu dựng ở repo khác: vào **Settings → Pages**, mục *Source* chọn **GitHub Actions**. Tài khoản GitHub miễn phí cần để repo public.
 
 ## Thêm đề mới
 
