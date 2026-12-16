@@ -18,7 +18,7 @@ Website tĩnh: tải đề PDF và xem lời giải. **Không có chức năng l
 | `assets/js/text.js` | Tách từ, tra glossary, tìm câu trích, đọc số. Dùng chung với script kiểm tra |
 | `assets/js/passage.js`, `tooltip.js` | Hiển thị bài đọc, tô vàng, tra từ |
 | `assets/js/questions.js`, `explain.js` | Hiển thị câu hỏi, nút dịch, khung lời giải |
-| `data/index.js` | Danh sách đề, mỗi đề 1 dòng |
+| `data/index.js` | Danh sách đề, mỗi đề 1 dòng. `release_solution: false` = khóa lời giải, nút dịch câu hỏi và nút dịch câu trong bài đọc; chỉ còn tra từ |
 | `data/tests/<id>.js` | Dữ liệu một đề |
 | `tools/check-data.js` | Kiểm tra dữ liệu (Node, không cần cài gì) |
 | `tools/pdf.py` | Cắt trang, chụp ảnh trang, lấy lớp chữ OCR (Python + pymupdf) |
@@ -33,9 +33,9 @@ Xem `data/tests/cam21-t1-p1.js` làm mẫu. `id` có dạng `cam<sách>-t<test>-
 window.IELTS_DATA.tests["cam21-t1-p1"] = {
   id, skill: "reading", title, source: { book: "Cambridge 21", test: 1, part: 1 }, pdf, intro,
   passage: {
-    title, subtitle,
-    paragraphs: [{ label: "A", text }],      // label chỉ khi đề có; { heading } cho tiêu đề phụ trong bài
-    footnotes: [{ mark: "*", text }]
+    title, subtitle, subtitleVi,
+    paragraphs: [{ label: "A", sentences: [{ text, vi }] }],   // label chỉ khi đề có; { heading, vi } cho tiêu đề phụ trong bài
+    footnotes: [{ mark: "*", text, vi }]
   },
   groups: [ ... ],
   glossary: { words: { ... }, phrases: [ ... ] },
@@ -44,6 +44,8 @@ window.IELTS_DATA.tests["cam21-t1-p1"] = {
 ```
 
 Trong chữ chỉ được dùng các thẻ `<b> <i> <sup> <sub>`.
+
+Bài đọc tách theo từng câu, mỗi câu kèm bản dịch `vi` cho nút "dịch" cuối câu. Các câu được nối lại bằng một dấu cách. Dịch sát nghĩa, tự nhiên, dùng cùng cách dịch với glossary.
 
 ### groups
 
@@ -105,7 +107,7 @@ Ví dụ yêu cầu: "thêm Test 1 Passage 2 từ file X", hoặc chỉ đưa s�
    `.venv/Scripts/python tools/pdf.py cut source/Cambridge_IELTS_21.pdf 21-25 assets/pdf/cam21-t1-p2.pdf` (thêm `--printed` nếu là số trang in). Không cắt kèm trang đáp án.
 4. **Đọc ảnh trang, đừng tin lớp OCR.** `tools/pdf.py images <pdf> <trang> tmp` rồi xem từng ảnh. OCR hay sai: "lmow" → know, mất dấu é/ç, số câu dính vào chữ. Chép đúng từng chữ, dấu ’ và –, cách chia đoạn, chú thích, kể cả chỗ sách in sai.
 5. **Lấy đáp án từ answer key chính thức**, không tự đoán. Nếu thấy lời giải không khớp với key thì báo cho người dùng (không nêu đáp án).
-6. Viết `data/tests/<id>.js`, thêm 1 dòng vào `data/index.js`.
+6. Viết `data/tests/<id>.js`, thêm 1 dòng vào `data/index.js` với `release_solution: false`. Chỉ đổi sang `true` khi chủ dự án yêu cầu.
 7. Chạy `node tools/check-data.js` và sửa tới khi hết lỗi ✗; đọc kỹ các dòng `!`.
 8. Đối chiếu lại bản chép với lớp chữ OCR (`tools/pdf.py text`): mỗi chỗ khác nhau phải là lỗi của OCR.
 9. Mở trang thử: không lỗi console, mở đủ lời giải, tô vàng đúng câu, màn hình hẹp không tràn ngang.

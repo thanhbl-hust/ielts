@@ -10,9 +10,18 @@ window.IELTS_DATA.tests["all-types"] = {
   passage: {
     title: "The Village Clock",
     paragraphs: [
-      { label: "A", text: "The village clock was built in 1850 by a local carpenter. It was made of oak and it lost ten minutes every day." },
-      { label: "B", text: "In 1902 a teacher repaired the clock. She replaced the wooden wheels with brass ones, and the clock became accurate." },
-      { label: "C", text: "Today visitors pay a small fee to climb the tower. The money is spent on the garden, which many people prefer to the clock." }
+      { label: "A", sentences: [
+        { text: "The village clock was built in 1850 by a local carpenter.", vi: "Chiếc đồng hồ của làng được một thợ mộc địa phương làm năm 1850." },
+        { text: "It was made of oak and it lost ten minutes every day.", vi: "Nó làm bằng gỗ sồi và mỗi ngày chạy chậm mười phút." }
+      ] },
+      { label: "B", sentences: [
+        { text: "In 1902 a teacher repaired the clock.", vi: "Năm 1902 một giáo viên đã sửa chiếc đồng hồ." },
+        { text: "She replaced the wooden wheels with brass ones, and the clock became accurate.", vi: "Cô thay các bánh răng gỗ bằng bánh răng đồng thau, và đồng hồ chạy đúng giờ." }
+      ] },
+      { label: "C", sentences: [
+        { text: "Today visitors pay a small fee to climb the tower.", vi: "Ngày nay khách tham quan trả một khoản phí nhỏ để leo lên tháp." },
+        { text: "The money is spent on the garden, which many people prefer to the clock.", vi: "Số tiền đó được chi cho khu vườn, nơi nhiều người thích hơn cả chiếc đồng hồ." }
+      ] }
     ]
   },
   groups: [

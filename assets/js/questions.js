@@ -14,7 +14,9 @@
      numbered: ghi số câu lên nút, khi một dòng có nhiều chỗ trống. */
   function solver(ctx, qs, paint, numbered) {
     var slot = h('div', { class: 'ex-slot' }), name = 'lời giải câu ' + qs.join(', ');
-    var btn = h('button', { type: 'button', class: 'sol-btn', onclick: function () { set(!slot.firstChild, true); } });
+    var btn = h('button', { type: 'button', class: 'sol-btn', onclick: function () {
+      if (ctx.released) set(!slot.firstChild, true); else ctx.onLocked();
+    } });
 
     function set(open, byUser) {
       if (open === !!slot.firstChild && btn.textContent) return;
@@ -163,9 +165,11 @@
     return el;
   }
 
-  /* opts: {test, onEvidence(quotes), onToggle(qs, open)}. Trả về cách mở / ẩn tất cả lời giải. */
+  /* opts: {test, released, onLocked(), onEvidence(quotes), onToggle(qs, open)}.
+     Chưa release: ẩn các nút dịch, bấm mở lời giải thì gọi onLocked. Trả về cách mở / ẩn tất cả lời giải. */
   I.renderQuestions = function (opts, root) {
     var ctx = Object.assign({ solvers: [] }, opts);
+    root.classList.toggle('locked', !ctx.released);
     root.replaceChildren.apply(root, ctx.test.groups.map(function (g) { return group(ctx, g); }));
     return {
       setAll: function (open) { ctx.solvers.forEach(function (s) { s.set(open); }); },

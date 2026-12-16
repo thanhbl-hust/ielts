@@ -47,6 +47,7 @@ function checkTest(test, entry, isFixture) {
   const list = T.questionList(test), numbers = list.map(x => x.q);
   if (entry) {
     const same = (name, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) err(`data/index.js: "${name}" là ${JSON.stringify(a)}, trong file đề là ${JSON.stringify(b)}`); };
+    if (typeof entry.release_solution !== 'boolean') err('data/index.js: "release_solution" phải là true hoặc false');
     same('title', entry.title, test.title);
     same('pdf', entry.pdf, test.pdf);
     same('skill', entry.skill, test.skill);
@@ -103,6 +104,14 @@ function checkTest(test, entry, isFixture) {
   }
 
   /* ---- Đáp án và lời giải ---- */
+  test.passage.paragraphs.forEach((p, i) => { if (!p.heading && !(p.sentences || []).length) err(`đoạn ${i + 1}: thiếu "sentences"`); });
+  if (errors.some(m => /thiếu "sentences"/.test(m))) return { errors, warnings, stats: '' };
+  T.passageBlocks(test.passage).filter(b => b.role !== 'title').forEach(b => b.sentences.forEach(s => {
+    const at = `"${s.text.slice(0, 50)}…"`;
+    if (!s.vi) err(`bài đọc: thiếu bản dịch câu ${at}`);
+    if (s.text !== s.text.trim()) err(`bài đọc: câu có dấu cách thừa ở đầu hoặc cuối: ${at}`);
+    if (/(?<!\b[A-Z])[.?!][’”"*]*\s+[A-Z]/.test(s.text)) warn(`bài đọc: có thể gồm 2 câu, nên tách ra: ${at}`);
+  }));
   const blocks = T.passageBlocks(test.passage).map(b => Object.assign({ plain: T.parseInline(b.src).plain }, b));
   const plains = blocks.map(b => b.plain), everything = plains.join('\n');
   const JUDGE = { 'true-false-not-given': ['TRUE', 'FALSE', 'NOT GIVEN'], 'yes-no-not-given': ['YES', 'NO', 'NOT GIVEN'] };

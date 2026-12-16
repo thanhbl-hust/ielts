@@ -60,5 +60,17 @@
     return link;
   }
 
-  I.dom = { h: h, inline: inline, wrapMarks: wrapMarks, icon: icon, asDownload: asDownload };
+  /* Thông báo ngắn, tự tắt sau 2,5 giây. */
+  var toastTimer;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) { el = h('div', { id: 'toast', class: 'toast', role: 'status' }); document.body.append(el); }
+    el.textContent = msg;
+    void el.offsetWidth; // để hiệu ứng chạy cả ở lần đầu
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2500);
+  }
+
+  I.dom = { h: h, inline: inline, wrapMarks: wrapMarks, icon: icon, asDownload: asDownload, toast: toast };
 })();

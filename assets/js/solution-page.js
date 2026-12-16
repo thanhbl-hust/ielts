@@ -33,7 +33,8 @@
 
     /* ---- Bài đọc, tra từ ---- */
     if (test.intro) $('passage').append(h('p', { class: 'p-intro', lang: 'en' }, I.dom.inline(test.intro)));
-    var passage = I.renderPassage(test, $('passage'));
+    var released = entry.release_solution === true;
+    var passage = I.renderPassage(test, $('passage'), { translate: released });
     var lookup = I.attachLookup({ root: $('passage'), passage: passage, glossary: test.glossary, scroller: $('panel-passage') });
 
     /* ---- Tô vàng câu bằng chứng ---- */
@@ -43,8 +44,11 @@
     $('hl-back').addEventListener('click', function () { showTab('questions'); });
 
     /* ---- Câu hỏi và lời giải ---- */
+    function showLocked() { I.dom.toast('Chưa release'); }
     var questions = I.renderQuestions({
       test: test,
+      released: released,
+      onLocked: showLocked,
       onEvidence: function (quotes) {
         if (narrow.matches) showTab('passage');
         mark(quotes);
@@ -62,6 +66,7 @@
       $('all').setAttribute('aria-pressed', String(open));
     }
     $('all').addEventListener('click', function () {
+      if (!released) { showLocked(); return; }
       questions.setAll(!questions.allOpen());
       unmark();
       showAllState();

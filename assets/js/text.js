@@ -257,13 +257,20 @@
     return out.sort(function (a, b) { return a.q - b.q; });
   }
 
-  /* Các khối chữ của bài đọc theo thứ tự hiển thị (đều tra từ và tô vàng được). */
+  /* Các khối chữ của bài đọc theo thứ tự hiển thị (đều tra từ và tô vàng được).
+     sentences: [{text, vi}]; src là các câu nối lại bằng một dấu cách. */
+  function block(role, sentences, more) {
+    return Object.assign({ role: role, sentences: sentences, src: sentences.map(function (s) { return s.text; }).join(' ') }, more);
+  }
   function passageBlocks(passage) {
     var out = [];
-    if (passage.title) out.push({ role: 'title', src: passage.title });
-    if (passage.subtitle) out.push({ role: 'subtitle', src: passage.subtitle });
-    passage.paragraphs.forEach(function (p) { out.push({ role: p.heading ? 'heading' : 'para', label: p.label, src: p.text || p.heading }); });
-    (passage.footnotes || []).forEach(function (f) { out.push({ role: 'footnote', mark: f.mark, src: f.text }); });
+    if (passage.title) out.push(block('title', [{ text: passage.title }]));
+    if (passage.subtitle) out.push(block('subtitle', [{ text: passage.subtitle, vi: passage.subtitleVi }]));
+    passage.paragraphs.forEach(function (p) {
+      if (p.heading) out.push(block('heading', [{ text: p.heading, vi: p.vi }]));
+      else out.push(block('para', p.sentences, { label: p.label }));
+    });
+    (passage.footnotes || []).forEach(function (f) { out.push(block('footnote', [{ text: f.text, vi: f.vi }], { mark: f.mark })); });
     return out;
   }
 

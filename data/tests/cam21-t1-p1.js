@@ -12,22 +12,106 @@ window.IELTS_DATA.tests["cam21-t1-p1"] = {
   passage: {
     title: "The Davies Sisters",
     subtitle: "Between 1908 and 1924, Gwendoline and Margaret Davies amassed one of the largest collections of late-nineteenth and early-twentieth-century French paintings in Britain",
+    subtitleVi: "Từ năm 1908 đến 1924, Gwendoline và Margaret Davies đã gom được một trong những bộ sưu tập tranh Pháp cuối thế kỷ 19 và đầu thế kỷ 20 lớn nhất nước Anh",
     paragraphs: [
-      { text: "Gwendoline (1882–1951) and Margaret (1884–1963) Davies were the granddaughters of David Davies, a Welshman who amassed a fortune in the shipping and mining industries. In 1907, when Gwendoline came into her inheritance (Margaret would follow in 1909), the sisters were said to be the wealthiest unmarried women in Britain. Their religious upbringing in rural Wales gave them a deep sense of social responsibility and they chose to use their inheritance for cultural and philanthropic* purposes." },
-      { text: "While there was no real family history of art collecting, the sisters’ education was rigorously geared toward such pursuits. Their London school focused on cultural rather than academic study, and they travelled extensively with their governess, Jane Blaker, visiting art galleries and making extensive notes on the collections there." },
-      { text: "The sisters began to make regular art purchases from 1908, which roughly coincided with the dates of their inheritance. They took advice from various people, including the art dealer Hugh Blaker (the brother of Jane Blaker) and David Croal Thompson, who was also an art dealer. While it was long assumed that these men were largely responsible for the nature of the sisters’ collection, it has recently been accepted that Gwendoline and Margaret retained a far more active role in the process." },
-      { text: "The sisters’ journals reveal their preference for Old Master** paintings. Yet they initially made very few attempts to secure any such works. While the sisters were wealthy in relative terms, their income was nothing compared to the fortunes of American art collectors of this period, such as J. Pierpont Morgan. Quite simply, high quality Old Master works were, if not beyond their means, then beyond what they were willing to pay for them. Instead, their early purchases were of the fashionable, safe variety, and included, for example, paintings by the French artist Jean-Baptiste-Camille Corot." },
-      { text: "However, it was only a few years before their collecting took a new direction and they turned to the work of the French Impressionists***. We know that Hugh Blaker, as a champion of contemporary French art had a hand in the decision, and we know also that they would have seen examples on their various trips to Paris. Whatever the precise reason for this change, their first purchases of Impressionist art, made in October 1912, were scenes of Venice by the French artist Claude Monet. Over the next 12 years, the sisters amassed the bulk of their Impressionist collection, including six further works by Monet, two more by Manet, and three by Renoir, including his well-known painting La Parisienne." },
-      { text: "The First World War (1914-1918) played a part in the development of the sisters’ collection. Their initial response to the war effort was to finance the safe passage of artists from occupied Belgium to Wales, as a humanitarian act, but also with the hope of establishing a vibrant artists’ community in the area. Later in the conflict, both sisters decided to volunteer at a canteen for troops at Troyes, in northern France; Gwendoline in 1916, followed by Margaret in 1917." },
-      { text: "It was tedious and distressing work, which would have a permanent effect on Gwendoline’s health. Yet on one of numerous trips to nearby Paris, she visited the Bernheim-Jeune Gallery. Here she acquired two works by Cézanne – Provençal Landscape and The François Zola Dam. The paintings were shipped directly to Bath, England, where they became the first works by Cézanne to go on display in a public gallery in Britain." },
-      { text: "Commentators have often described the sisters as unlikely pioneer collectors. Much is made of their isolation in rural Wales and the fact that they didn’t make friends with artists or gallery owners. Yet they didn’t feel obliged to follow fashionable tastes and were free to pursue their own preferences. Although they relied on a trusted circle of advisers, they made frequent trips to London and Paris, and also regularly had paintings sent to their home for consideration." },
-      { text: "By the early 1920s, Gwendoline felt increasingly uncomfortable buying art works when faced with the poverty and social upheaval created by the First World War. Her philanthropic pursuits then became focused almost exclusively on social causes and the development of the sisters’ home at Gregynog Hall into a conference center and venue for the Gregynog Festival of Music and Poetry. Gwendoline made her final art purchase in March 1926. Margaret also stopped collecting around this time, but started again in the 1930s acquiring, on a relatively small scale, work by contemporary British artists." },
-      { text: "The sisters collected French Impressionist paintings at a time when such art was routinely ignored by individuals and institutions alike. The Gwendoline and Margaret Davies collection, donated in 1951 and 1963 respectively to the National Museum Wales, contains major examples of work by leading French Impressionists. In collecting paintings that they loved, the sisters created a lasting and meaningful cultural legacy for the people of Wales and beyond." }
+      { sentences: [
+        { text: "Gwendoline (1882–1951) and Margaret (1884–1963) Davies were the granddaughters of David Davies, a Welshman who amassed a fortune in the shipping and mining industries.",
+          vi: "Gwendoline (1882–1951) và Margaret (1884–1963) Davies là cháu gái của David Davies, một người xứ Wales đã gây dựng được cả một gia tài từ ngành vận tải đường biển và khai thác mỏ." },
+        { text: "In 1907, when Gwendoline came into her inheritance (Margaret would follow in 1909), the sisters were said to be the wealthiest unmarried women in Britain.",
+          vi: "Năm 1907, khi Gwendoline nhận được tài sản thừa kế (Margaret nhận sau đó, vào năm 1909), hai chị em được cho là những phụ nữ chưa kết hôn giàu nhất nước Anh." },
+        { text: "Their religious upbringing in rural Wales gave them a deep sense of social responsibility and they chose to use their inheritance for cultural and philanthropic* purposes.",
+          vi: "Được nuôi dạy theo nếp sùng đạo ở vùng nông thôn xứ Wales, họ có ý thức sâu sắc về trách nhiệm với xã hội và đã chọn dùng tài sản thừa kế cho các mục đích văn hóa và từ thiện." }
+      ] },
+      { sentences: [
+        { text: "While there was no real family history of art collecting, the sisters’ education was rigorously geared toward such pursuits.",
+          vi: "Mặc dù gia đình không hẳn có truyền thống sưu tầm nghệ thuật, việc học hành của hai chị em lại được định hướng rất chặt chẽ vào những hoạt động như vậy." },
+        { text: "Their London school focused on cultural rather than academic study, and they travelled extensively with their governess, Jane Blaker, visiting art galleries and making extensive notes on the collections there.",
+          vi: "Ngôi trường của họ ở London chú trọng việc học về văn hóa hơn là học thuật, và họ đi rất nhiều nơi cùng nữ gia sư Jane Blaker, thăm các phòng trưng bày nghệ thuật và ghi chép tỉ mỉ về các bộ sưu tập ở đó." }
+      ] },
+      { sentences: [
+        { text: "The sisters began to make regular art purchases from 1908, which roughly coincided with the dates of their inheritance.",
+          vi: "Hai chị em bắt đầu mua tác phẩm nghệ thuật đều đặn từ năm 1908, gần trùng với thời điểm họ nhận thừa kế." },
+        { text: "They took advice from various people, including the art dealer Hugh Blaker (the brother of Jane Blaker) and David Croal Thompson, who was also an art dealer.",
+          vi: "Họ hỏi ý kiến nhiều người, trong đó có nhà buôn tranh Hugh Blaker (anh/em trai của Jane Blaker) và David Croal Thompson, cũng là một nhà buôn tranh." },
+        { text: "While it was long assumed that these men were largely responsible for the nature of the sisters’ collection, it has recently been accepted that Gwendoline and Margaret retained a far more active role in the process.",
+          vi: "Mặc dù từ lâu người ta cho rằng phần lớn diện mạo bộ sưu tập của hai chị em là do những người đàn ông này quyết định, gần đây người ta đã thừa nhận rằng Gwendoline và Margaret giữ vai trò chủ động hơn nhiều trong quá trình đó." }
+      ] },
+      { sentences: [
+        { text: "The sisters’ journals reveal their preference for Old Master** paintings.",
+          vi: "Nhật ký của hai chị em cho thấy họ yêu thích tranh của các bậc thầy cổ điển (Old Master)." },
+        { text: "Yet they initially made very few attempts to secure any such works.",
+          vi: "Thế nhưng lúc đầu họ hầu như không tìm cách mua những tác phẩm như vậy." },
+        { text: "While the sisters were wealthy in relative terms, their income was nothing compared to the fortunes of American art collectors of this period, such as J. Pierpont Morgan.",
+          vi: "Tuy hai chị em giàu có so với mặt bằng chung, thu nhập của họ chẳng thấm vào đâu so với gia sản của các nhà sưu tầm nghệ thuật người Mỹ thời đó, chẳng hạn như J. Pierpont Morgan." },
+        { text: "Quite simply, high quality Old Master works were, if not beyond their means, then beyond what they were willing to pay for them.",
+          vi: "Nói đơn giản, các tác phẩm chất lượng cao của những bậc thầy cổ điển nếu không vượt quá khả năng tài chính của họ thì cũng vượt quá số tiền họ sẵn lòng bỏ ra." },
+        { text: "Instead, their early purchases were of the fashionable, safe variety, and included, for example, paintings by the French artist Jean-Baptiste-Camille Corot.",
+          vi: "Thay vào đó, những tác phẩm họ mua thời kỳ đầu thuộc loại hợp thời và an toàn, ví dụ như tranh của họa sĩ người Pháp Jean-Baptiste-Camille Corot." }
+      ] },
+      { sentences: [
+        { text: "However, it was only a few years before their collecting took a new direction and they turned to the work of the French Impressionists***.",
+          vi: "Tuy nhiên, chỉ vài năm sau, việc sưu tầm của họ đã rẽ sang hướng mới và họ chuyển sang tác phẩm của các họa sĩ Ấn tượng Pháp." },
+        { text: "We know that Hugh Blaker, as a champion of contemporary French art had a hand in the decision, and we know also that they would have seen examples on their various trips to Paris.",
+          vi: "Chúng ta biết rằng Hugh Blaker, một người nhiệt thành ủng hộ nghệ thuật Pháp đương thời, có góp phần vào quyết định này, và cũng biết rằng hẳn là họ đã được xem những tác phẩm như vậy trong nhiều chuyến đi tới Paris." },
+        { text: "Whatever the precise reason for this change, their first purchases of Impressionist art, made in October 1912, were scenes of Venice by the French artist Claude Monet.",
+          vi: "Dù lý do chính xác của sự thay đổi này là gì, những tác phẩm Ấn tượng đầu tiên họ mua, vào tháng 10 năm 1912, là tranh vẽ cảnh Venice của họa sĩ người Pháp Claude Monet." },
+        { text: "Over the next 12 years, the sisters amassed the bulk of their Impressionist collection, including six further works by Monet, two more by Manet, and three by Renoir, including his well-known painting La Parisienne.",
+          vi: "Trong 12 năm tiếp theo, hai chị em gom được phần lớn bộ sưu tập tranh Ấn tượng của mình, gồm thêm sáu tác phẩm của Monet, hai tác phẩm nữa của Manet và ba tác phẩm của Renoir, trong đó có bức tranh nổi tiếng La Parisienne." }
+      ] },
+      { sentences: [
+        { text: "The First World War (1914-1918) played a part in the development of the sisters’ collection.",
+          vi: "Chiến tranh thế giới thứ nhất (1914–1918) có góp phần vào sự phát triển bộ sưu tập của hai chị em." },
+        { text: "Their initial response to the war effort was to finance the safe passage of artists from occupied Belgium to Wales, as a humanitarian act, but also with the hope of establishing a vibrant artists’ community in the area.",
+          vi: "Việc đầu tiên họ làm để góp sức trong thời chiến là chi tiền đưa các nghệ sĩ từ nước Bỉ đang bị chiếm đóng sang xứ Wales an toàn; đây là một hành động nhân đạo, nhưng họ cũng hy vọng gây dựng được một cộng đồng nghệ sĩ sôi động trong vùng." },
+        { text: "Later in the conflict, both sisters decided to volunteer at a canteen for troops at Troyes, in northern France; Gwendoline in 1916, followed by Margaret in 1917.",
+          vi: "Về sau trong cuộc chiến, cả hai chị em quyết định làm tình nguyện tại một nhà ăn dành cho binh lính ở Troyes, miền bắc nước Pháp: Gwendoline vào năm 1916, tiếp đến là Margaret vào năm 1917." }
+      ] },
+      { sentences: [
+        { text: "It was tedious and distressing work, which would have a permanent effect on Gwendoline’s health.",
+          vi: "Đó là công việc buồn tẻ và đau lòng, để lại ảnh hưởng lâu dài đến sức khỏe của Gwendoline." },
+        { text: "Yet on one of numerous trips to nearby Paris, she visited the Bernheim-Jeune Gallery.",
+          vi: "Thế nhưng, ở một trong rất nhiều chuyến đi tới Paris gần đó, bà đã ghé thăm phòng tranh Bernheim-Jeune." },
+        { text: "Here she acquired two works by Cézanne – Provençal Landscape and The François Zola Dam.",
+          vi: "Tại đây bà mua hai tác phẩm của Cézanne: Provençal Landscape (Phong cảnh Provence) và The François Zola Dam (Đập François Zola)." },
+        { text: "The paintings were shipped directly to Bath, England, where they became the first works by Cézanne to go on display in a public gallery in Britain.",
+          vi: "Hai bức tranh được chuyển thẳng tới thành phố Bath ở nước Anh, và trở thành những tác phẩm đầu tiên của Cézanne được trưng bày tại một phòng tranh công cộng ở Vương quốc Anh." }
+      ] },
+      { sentences: [
+        { text: "Commentators have often described the sisters as unlikely pioneer collectors.",
+          vi: "Các nhà bình luận thường mô tả hai chị em là những nhà sưu tầm tiên phong mà ít ai ngờ tới." },
+        { text: "Much is made of their isolation in rural Wales and the fact that they didn’t make friends with artists or gallery owners.",
+          vi: "Người ta hay nhấn mạnh việc họ sống biệt lập ở vùng nông thôn xứ Wales và không kết bạn với các nghệ sĩ hay chủ phòng tranh." },
+        { text: "Yet they didn’t feel obliged to follow fashionable tastes and were free to pursue their own preferences.",
+          vi: "Thế nhưng họ không cảm thấy buộc phải chạy theo thị hiếu thời thượng và được tự do theo đuổi sở thích riêng." },
+        { text: "Although they relied on a trusted circle of advisers, they made frequent trips to London and Paris, and also regularly had paintings sent to their home for consideration.",
+          vi: "Mặc dù dựa vào một nhóm cố vấn thân tín, họ vẫn thường xuyên tới London và Paris, và cũng đều đặn nhờ gửi tranh về nhà để xem xét." }
+      ] },
+      { sentences: [
+        { text: "By the early 1920s, Gwendoline felt increasingly uncomfortable buying art works when faced with the poverty and social upheaval created by the First World War.",
+          vi: "Đến đầu thập niên 1920, Gwendoline ngày càng thấy áy náy khi mua tác phẩm nghệ thuật trước cảnh nghèo đói và xáo trộn xã hội do Chiến tranh thế giới thứ nhất gây ra." },
+        { text: "Her philanthropic pursuits then became focused almost exclusively on social causes and the development of the sisters’ home at Gregynog Hall into a conference center and venue for the Gregynog Festival of Music and Poetry.",
+          vi: "Từ đó, các hoạt động từ thiện của bà gần như chỉ tập trung vào những việc vì xã hội và vào việc biến dinh thự Gregynog Hall, nhà của hai chị em, thành trung tâm hội nghị và nơi tổ chức Liên hoan Âm nhạc và Thơ ca Gregynog." },
+        { text: "Gwendoline made her final art purchase in March 1926.",
+          vi: "Gwendoline mua tác phẩm nghệ thuật cuối cùng vào tháng 3 năm 1926." },
+        { text: "Margaret also stopped collecting around this time, but started again in the 1930s acquiring, on a relatively small scale, work by contemporary British artists.",
+          vi: "Margaret cũng ngừng sưu tầm vào khoảng thời gian này, nhưng bắt đầu lại vào thập niên 1930, mua tác phẩm của các nghệ sĩ Anh đương thời với quy mô tương đối nhỏ." }
+      ] },
+      { sentences: [
+        { text: "The sisters collected French Impressionist paintings at a time when such art was routinely ignored by individuals and institutions alike.",
+          vi: "Hai chị em sưu tầm tranh Ấn tượng Pháp vào thời kỳ mà dòng tranh này thường bị cả các cá nhân lẫn các tổ chức phớt lờ." },
+        { text: "The Gwendoline and Margaret Davies collection, donated in 1951 and 1963 respectively to the National Museum Wales, contains major examples of work by leading French Impressionists.",
+          vi: "Bộ sưu tập của Gwendoline và Margaret Davies, được tặng cho Bảo tàng Quốc gia xứ Wales lần lượt vào năm 1951 và 1963, có những tác phẩm quan trọng của các họa sĩ Ấn tượng Pháp hàng đầu." },
+        { text: "In collecting paintings that they loved, the sisters created a lasting and meaningful cultural legacy for the people of Wales and beyond.",
+          vi: "Bằng việc sưu tầm những bức tranh mình yêu thích, hai chị em đã tạo nên một di sản văn hóa lâu bền và ý nghĩa cho người dân xứ Wales và cả những nơi khác." }
+      ] }
     ],
     footnotes: [
-      { mark: "*", text: "philanthropic: seeking to promote the welfare of others, often by charitable funding" },
-      { mark: "**", text: "Old Master: a highly respected artist of great skill who worked in Europe before about 1800" },
-      { mark: "***", text: "Impressionist: an artist with a style of painting that developed in France in the late 1800s by Renoir, including his well-known painting La Parisienne" }
+      { mark: "*", text: "philanthropic: seeking to promote the welfare of others, often by charitable funding",
+        vi: "philanthropic (từ thiện): tìm cách nâng cao đời sống của người khác, thường bằng cách tài trợ từ thiện" },
+      { mark: "**", text: "Old Master: a highly respected artist of great skill who worked in Europe before about 1800",
+        vi: "Old Master (bậc thầy cổ điển): nghệ sĩ tài năng xuất sắc, rất được kính trọng, hoạt động ở châu Âu trước khoảng năm 1800" },
+      { mark: "***", text: "Impressionist: an artist with a style of painting that developed in France in the late 1800s by Renoir, including his well-known painting La Parisienne",
+        vi: "Impressionist (họa sĩ Ấn tượng): họa sĩ theo phong cách hội họa hình thành ở Pháp vào cuối những năm 1800, với Renoir và bức tranh nổi tiếng La Parisienne của ông" }
     ]
   },
 

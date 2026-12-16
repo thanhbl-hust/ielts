@@ -10,6 +10,7 @@ Website tĩnh để tải đề IELTS Reading về làm, rồi xem lời giải 
 Trang lời giải có:
 
 - **Tra từ:** rê chuột (hoặc chạm) vào từ trong bài đọc để xem phiên âm và nghĩa đúng ngữ cảnh. Cụm từ được gạch chân chấm. Dùng bàn phím: Tab vào bài, mũi tên trái/phải để đổi từ, Esc để đóng.
+- **Dịch từng câu** trong bài đọc: bấm nút "dịch" ở cuối câu, bản dịch hiện ngay bên dưới.
 - **Dịch** phần điền từ, từng dòng hoặc cả nhóm. Bản dịch giữ nguyên chỗ trống, không lộ đáp án.
 - **Lời giải từng câu:** đáp án, câu bằng chứng (tô vàng trong bài), bảng đối chiếu cách diễn đạt, giải thích.
 
@@ -28,6 +29,15 @@ python -m http.server 8080 --bind 127.0.0.1
 Trang chạy ở https://thanhbl-hust.github.io/ielts/. Mỗi lần push lên `main`, GitHub Actions (`.github/workflows/deploy.yml`) kiểm tra dữ liệu đề rồi tự cập nhật trang. Dữ liệu có lỗi thì trang cũ được giữ nguyên.
 
 Nếu dựng ở repo khác: vào **Settings → Pages**, mục *Source* chọn **GitHub Actions**. Tài khoản GitHub miễn phí cần để repo public.
+
+## Mở / khóa lời giải
+
+Trong `data/index.js`, mỗi đề có biến `release_solution`:
+
+- `true`: xem được lời giải, bản dịch câu hỏi và bản dịch từng câu trong bài đọc.
+- `false`: chỉ tra từng từ trong bài đọc. Bấm "Xem lời giải" thì hiện thông báo "Chưa release".
+
+Biến này chỉ ẩn lời giải trên giao diện. Đáp án vẫn nằm trong file dữ liệu, người rành kỹ thuật mở file ra là thấy.
 
 ## Thêm đề mới
 
