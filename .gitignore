@@ -1,0 +1,6 @@
+# File gốc (sách, đề scan) chỉ để trên máy, không đưa lên GitHub
+source/
+
+# Môi trường Python cho tools/pdf.py và ảnh trang tạm
+.venv/
+tmp/

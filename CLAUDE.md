@@ -1,0 +1,122 @@
+# Website lời giải IELTS Reading
+
+Website tĩnh: tải đề PDF và xem lời giải. **Không có chức năng làm bài trên web** (nhập đáp án, chấm điểm, đồng hồ): chủ dự án đã quyết định bỏ, đừng thêm lại.
+
+## Quy tắc
+
+- **Không viết đáp án vào tin nhắn hay bản tóm tắt.** Chủ dự án dùng đề để tự luyện. Đáp án chỉ nằm trong file dữ liệu; trên trang chỉ hiện khi bấm "Xem lời giải".
+- Giao diện và giải thích bằng tiếng Việt, dễ hiểu cho người mới học. Nội dung đề giữ nguyên tiếng Anh.
+- HTML + CSS + JS thuần. Không framework, bước build, CDN, ES module hay `fetch()`: trang phải chạy được khi mở thẳng `index.html` (`file://`). Chỉ dùng đường dẫn tương đối.
+- Không đưa `source/` lên git.
+
+## Cấu trúc
+
+| File | Vai trò |
+|---|---|
+| `index.html`, `assets/js/home.js` | Trang chủ, danh sách đề |
+| `solution.html?id=<id>`, `assets/js/solution-page.js` | Trang lời giải |
+| `assets/js/text.js` | Tách từ, tra glossary, tìm câu trích, đọc số. Dùng chung với script kiểm tra |
+| `assets/js/passage.js`, `tooltip.js` | Hiển thị bài đọc, tô vàng, tra từ |
+| `assets/js/questions.js`, `explain.js` | Hiển thị câu hỏi, nút dịch, khung lời giải |
+| `data/index.js` | Danh sách đề, mỗi đề 1 dòng |
+| `data/tests/<id>.js` | Dữ liệu một đề |
+| `tools/check-data.js` | Kiểm tra dữ liệu (Node, không cần cài gì) |
+| `tools/pdf.py` | Cắt trang, chụp ảnh trang, lấy lớp chữ OCR (Python + pymupdf) |
+| `tools/fixtures/all-types.js` | Đề mẫu tự viết, có đủ mọi dạng câu hỏi |
+
+## Dữ liệu một đề
+
+Xem `data/tests/cam21-t1-p1.js` làm mẫu. `id` có dạng `cam<sách>-t<test>-p<passage>`.
+
+```js
+window.IELTS_DATA.tests["cam21-t1-p1"] = {
+  id, skill: "reading", title, source: { book: "Cambridge 21", test: 1, part: 1 }, pdf, intro,
+  passage: {
+    title, subtitle,
+    paragraphs: [{ label: "A", text }],      // label chỉ khi đề có; { heading } cho tiêu đề phụ trong bài
+    footnotes: [{ mark: "*", text }]
+  },
+  groups: [ ... ],
+  glossary: { words: { ... }, phrases: [ ... ] },
+  answers: { 1: { ... }, ... }               // luôn để cuối file
+};
+```
+
+Trong chữ chỉ được dùng các thẻ `<b> <i> <sup> <sub>`.
+
+### groups
+
+Chung: `type, from, to, instructions: [{ text, vi }]`.
+
+| `type` | Khai báo thêm |
+|---|---|
+| `note-` / `sentence-` / `summary-` / `flow-chart-completion`, `short-answer` | `maxWords` (thêm `numberAllowed: true` nếu "AND/OR A NUMBER"), `content: { title, titleVi, sections: [{ heading, headingVi, items: [{ text, vi }] }] }` |
+| `table-completion` | `maxWords`, `content: { table: { head, headVi, rows: [[{ text, vi }]] } }` |
+| Điền từ có danh sách cho sẵn | thêm `options: [["A", "từ"]]`, bỏ `maxWords`; đáp án là chữ cái |
+| `true-false-not-given`, `yes-no-not-given` | `options: [["TRUE", "if…"]]`, `items: [{ q, text, vi }]` |
+| `multiple-choice` | `items: [{ q, text, vi, options: [["A", "…"]] }]`; chọn 2 thì `q: [20, 21]` |
+| `matching-information` / `-headings` / `-features` / `-sentence-endings` | `options`, `optionsTitle`, `items: [{ q, text, vi }]` |
+
+- Chỗ trống viết `{3}` trong `text` và `(3) ______` trong `vi`.
+- **Bản dịch không được lộ đáp án:** không điền, không gợi ý, không dùng từ làm người đọc đoán ra.
+- Hình của đề (sơ đồ, bản đồ): `content.image: "assets/img/<tên>.png"`.
+
+### glossary
+
+```js
+words: {
+  amassed: { ipa: "əˈmæst", pos: "v", form: "quá khứ của amass", vi: "tích lũy được", note: "…" },
+  work: { ipa: "wɜːk", pos: "n", senses: [
+    { vi: "tác phẩm", at: ["examples of work by"] },       // at: đoạn chữ trong bài, chứa từ này
+    { vi: "công việc", at: ["tedious and distressing work"] }
+  ] }
+},
+phrases: [{ text: "came into her inheritance", pos: "idiom", vi: "nhận được tài sản thừa kế", note: "…" }]
+```
+
+- Nghĩa phải **đúng ngữ cảnh của bài**. Từ có nghĩa khác nhau ở các chỗ khác nhau thì dùng `senses` + `at`; mỗi chỗ phải khớp đúng 1 nghĩa.
+- Phủ mọi từ, kể cả dạng chia, từ nối (yet, while, although…) và chữ trong chú thích. Chỉ trừ các từ rất cơ bản (danh sách `BASIC` trong `tools/check-data.js`).
+- Khóa viết thường; tên riêng viết hoa. Từ có sở hữu cách khai báo dạng gốc (`sisters`, không phải `sisters’`). Năm và số tự xử lý.
+- `pos`: các mã trong `POS_LABELS` của `assets/js/text.js`. Tên người dùng `name`, địa danh dùng `place`. IPA theo giọng Anh-Anh.
+
+### answers
+
+```js
+8: {
+  answer: "…", accept: ["cách viết khác"],
+  evidence: ["Câu trích nguyên văn từ bài."],
+  paraphrase: [["chữ trong câu hỏi", "chữ trong bài", "ghi chú tiếng Việt"]],
+  explain: "…" /* hoặc mảng nhiều đoạn */,
+  note: "lưu ý số từ, chính tả (câu điền từ)",
+  leakVi: ["từ tiếng Việt trùng nghĩa với đáp án"]   // script dùng để bắt bản dịch lộ đáp án
+}
+```
+
+- TRUE / YES: vì sao cùng ý. FALSE / NO: chỉ rõ chữ nào mâu thuẫn. NOT GIVEN: đoạn liên quan nhất là gì, thông tin nào bài không hề nhắc tới, bẫy ở đâu.
+
+## Quy trình thêm đề
+
+Ví dụ yêu cầu: "thêm Test 1 Passage 2 từ file X", hoặc chỉ đưa số trang trong file sách.
+
+1. **Chuẩn bị công cụ** (một lần): `python -m venv .venv`, rồi `.venv/Scripts/python -m pip install pymupdf`.
+2. **Tìm trang.** Cambridge 21 xem bảng dưới. Sách khác: dùng `tools/pdf.py text` để tìm "READING PASSAGE" và trang answer key.
+3. **Tạo PDF để tải.** Nếu người dùng đưa file PDF riêng thì chép thành `assets/pdf/<id>.pdf`. Nếu chỉ có số trang thì cắt từ sách:
+   `.venv/Scripts/python tools/pdf.py cut source/Cambridge_IELTS_21.pdf 21-25 assets/pdf/cam21-t1-p2.pdf` (thêm `--printed` nếu là số trang in). Không cắt kèm trang đáp án.
+4. **Đọc ảnh trang, đừng tin lớp OCR.** `tools/pdf.py images <pdf> <trang> tmp` rồi xem từng ảnh. OCR hay sai: "lmow" → know, mất dấu é/ç, số câu dính vào chữ. Chép đúng từng chữ, dấu ’ và –, cách chia đoạn, chú thích, kể cả chỗ sách in sai.
+5. **Lấy đáp án từ answer key chính thức**, không tự đoán. Nếu thấy lời giải không khớp với key thì báo cho người dùng (không nêu đáp án).
+6. Viết `data/tests/<id>.js`, thêm 1 dòng vào `data/index.js`.
+7. Chạy `node tools/check-data.js` và sửa tới khi hết lỗi ✗; đọc kỹ các dòng `!`.
+8. Đối chiếu lại bản chép với lớp chữ OCR (`tools/pdf.py text`): mỗi chỗ khác nhau phải là lỗi của OCR.
+9. Mở trang thử: không lỗi console, mở đủ lời giải, tô vàng đúng câu, màn hình hẹp không tràn ngang.
+10. Xóa `tmp/`. Tóm tắt cho người dùng, không kèm đáp án.
+
+### Cambridge 21: số trang trong file PDF (= số trang in + 1)
+
+| | Passage 1 | Passage 2 | Passage 3 | Answer key Reading |
+|---|---|---|---|---|
+| Test 1 | 17–20 | 21–25 | 26–29 | 119 |
+| Test 2 | 39–42 | 43–46 | 47–51 | 121 |
+| Test 3 | 61–64 | 65–68 | 69–72 | 123 |
+| Test 4 | 82–85 | 86–89 | 90–94 | 125 |
+
+Kiểm tra lại trang đầu và trang cuối bằng ảnh trước khi cắt.

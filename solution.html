@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lời giải – Luyện IELTS Reading</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/solution.css">
+</head>
+<body class="solution-page" data-tab="questions">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="icon-btn" href="index.html" aria-label="Về danh sách đề" title="Về danh sách đề"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></a>
+    <div class="topbar-title">
+      <h1 id="t-title" lang="en"></h1>
+      <p id="t-source"></p>
+    </div>
+    <div class="tools">
+      <button type="button" class="switch" id="lookup" role="switch" aria-checked="false">Tra từ<span class="switch-track" aria-hidden="true"></span></button>
+      <div class="font-btns">
+        <button type="button" class="icon-btn" id="font-down" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A−</button>
+        <button type="button" class="icon-btn" id="font-up" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A+</button>
+      </div>
+      <a class="btn btn-small" id="pdf-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Tải PDF</a>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Phần đang xem">
+    <button type="button" role="tab" id="tab-passage" aria-controls="panel-passage" aria-selected="false">Bài đọc</button>
+    <button type="button" role="tab" id="tab-questions" aria-controls="panel-questions" aria-selected="true">Câu hỏi và lời giải</button>
+  </div>
+
+  <main class="panels">
+    <section class="panel panel-passage" id="panel-passage" aria-label="Bài đọc">
+      <article id="passage" class="passage"></article>
+      <div class="hl-bar" id="hl-bar" hidden>
+        <button type="button" class="btn btn-small hl-back" id="hl-back">Về lời giải</button>
+        <button type="button" class="btn btn-small" id="hl-clear">Bỏ tô vàng</button>
+      </div>
+    </section>
+
+    <section class="panel panel-questions" id="panel-questions" aria-label="Câu hỏi và lời giải">
+      <div class="all-bar">
+        <p>Làm bài xong rồi mở lời giải từng câu để đối chiếu.</p>
+        <button type="button" class="btn btn-small" id="all" aria-pressed="false">Mở tất cả lời giải</button>
+      </div>
+      <div id="questions"></div>
+    </section>
+  </main>
+  <noscript><p class="empty">Trang này cần JavaScript để hiển thị đề.</p></noscript>
+
+  <script src="assets/js/text.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/dom.js"></script>
+  <script src="assets/js/passage.js"></script>
+  <script src="assets/js/tooltip.js"></script>
+  <script src="assets/js/explain.js"></script>
+  <script src="assets/js/questions.js"></script>
+  <script src="data/index.js"></script>
+  <script src="assets/js/solution-page.js"></script>
+</body>
+</html>
