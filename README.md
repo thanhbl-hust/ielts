@@ -45,7 +45,7 @@ Mỗi đề gồm 3 thứ, không phải sửa code:
 
 | Việc | Ở đâu |
 |---|---|
-| File PDF của đề | `assets/pdf/<id>.pdf` |
+| File PDF của đề | `assets/pdf/`, ví dụ `IELTS_161226_Reading_task_1.pdf` (đây cũng là tên file khi tải về) |
 | Dữ liệu đề và lời giải | `data/tests/<id>.js` |
 | Một dòng trong danh sách | `data/index.js` |
 

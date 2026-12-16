@@ -18,10 +18,11 @@ Website tĩnh: tải đề PDF và xem lời giải. **Không có chức năng l
 | `assets/js/text.js` | Tách từ, tra glossary, tìm câu trích, đọc số. Dùng chung với script kiểm tra |
 | `assets/js/passage.js`, `tooltip.js` | Hiển thị bài đọc, tô vàng, tra từ |
 | `assets/js/questions.js`, `explain.js` | Hiển thị câu hỏi, nút dịch, khung lời giải |
-| `data/index.js` | Danh sách đề, mỗi đề 1 dòng. `release_solution: false` = khóa lời giải và nút dịch câu hỏi; tra từ và dịch từng câu trong bài đọc luôn mở |
+| `data/index.js` | Danh sách đề, mỗi đề 1 dòng. `date` = ngày của đề, hiện ở trang chủ. `release_solution: false` = khóa lời giải và nút dịch câu hỏi; tra từ và dịch từng câu trong bài đọc luôn mở; trang chủ gắn nhãn "Solution Not Released" |
 | `data/tests/<id>.js` | Dữ liệu một đề |
 | `tools/check-data.js` | Kiểm tra dữ liệu (Node, không cần cài gì) |
 | `tools/pdf.py` | Cắt trang, chụp ảnh trang, lấy lớp chữ OCR (Python + pymupdf) |
+| `tools/stamp.js` | Lúc deploy, gắn `?v=<commit>` vào mọi file JS/CSS trong HTML để trình duyệt không dùng lẫn file cũ với file mới. Đừng tự viết `?v=` vào HTML. Thêm trang HTML mới thì trang phải thêm class `ready` vào body khi hiện xong (`dom.js` dựa vào đó để tự tải lại khi lỗi) |
 | `tools/fixtures/all-types.js` | Đề mẫu tự viết, có đủ mọi dạng câu hỏi |
 | `.github/workflows/deploy.yml` | Push lên `main` → kiểm tra dữ liệu → deploy GitHub Pages. Repo public: không commit gì riêng tư |
 
@@ -103,11 +104,11 @@ Ví dụ yêu cầu: "thêm Test 1 Passage 2 từ file X", hoặc chỉ đưa s�
 
 1. **Chuẩn bị công cụ** (một lần): `python -m venv .venv`, rồi `.venv/Scripts/python -m pip install pymupdf`.
 2. **Tìm trang.** Cambridge 21 xem bảng dưới. Sách khác: dùng `tools/pdf.py text` để tìm "READING PASSAGE" và trang answer key.
-3. **Tạo PDF để tải.** Nếu người dùng đưa file PDF riêng thì chép thành `assets/pdf/<id>.pdf`. Nếu chỉ có số trang thì cắt từ sách:
-   `.venv/Scripts/python tools/pdf.py cut source/Cambridge_IELTS_21.pdf 21-25 assets/pdf/cam21-t1-p2.pdf` (thêm `--printed` nếu là số trang in). Không cắt kèm trang đáp án.
+3. **Tạo PDF để tải.** Nếu người dùng đưa file PDF riêng thì chép vào `assets/pdf/`. Tên file cũng là tên khi tải về, theo mẫu `IELTS_<ngày tháng năm>_Reading_task_<passage>.pdf`, ví dụ `IELTS_161226_Reading_task_1.pdf` (ngày khớp với `date`; bỏ đuôi ` (1)` do trình duyệt thêm). Nếu chỉ có số trang thì cắt từ sách:
+   `.venv/Scripts/python tools/pdf.py cut source/Cambridge_IELTS_21.pdf 21-25 assets/pdf/IELTS_<ngày>_Reading_task_2.pdf` (thêm `--printed` nếu là số trang in). Không cắt kèm trang đáp án.
 4. **Đọc ảnh trang, đừng tin lớp OCR.** `tools/pdf.py images <pdf> <trang> tmp` rồi xem từng ảnh. OCR hay sai: "lmow" → know, mất dấu é/ç, số câu dính vào chữ. Chép đúng từng chữ, dấu ’ và –, cách chia đoạn, chú thích, kể cả chỗ sách in sai.
 5. **Lấy đáp án từ answer key chính thức**, không tự đoán. Nếu thấy lời giải không khớp với key thì báo cho người dùng (không nêu đáp án).
-6. Viết `data/tests/<id>.js`, thêm 1 dòng vào `data/index.js` với `release_solution: false`. Chỉ đổi sang `true` khi chủ dự án yêu cầu.
+6. Viết `data/tests/<id>.js`, thêm 1 dòng vào `data/index.js` với `date` và `release_solution: false`. Chỉ đổi sang `true` khi chủ dự án yêu cầu.
 7. Chạy `node tools/check-data.js` và sửa tới khi hết lỗi ✗; đọc kỹ các dòng `!`.
 8. Đối chiếu lại bản chép với lớp chữ OCR (`tools/pdf.py text`): mỗi chỗ khác nhau phải là lỗi của OCR.
 9. Mở trang thử: không lỗi console, mở đủ lời giải, tô vàng đúng câu, màn hình hẹp không tràn ngang.

@@ -8,8 +8,10 @@
   var entry = (window.IELTS_DATA.index || []).find(function (e) { return e.id === id; });
   if (!entry) { fail('Không tìm thấy đề “' + (id || '') + '”.'); return; }
 
+  /* Lúc deploy, tools/stamp.js gắn ?v=<phiên bản> vào các file trang nạp; file dữ liệu đề dùng cùng phiên bản. */
+  var version = document.currentScript.src.split('?')[1];
   var script = document.createElement('script');
-  script.src = 'data/tests/' + entry.id + '.js';
+  script.src = 'data/tests/' + entry.id + '.js' + (version ? '?' + version : '');
   script.onload = function () {
     var test = window.IELTS_DATA.tests[entry.id];
     if (test) start(test); else fail('File dữ liệu của đề không đúng định dạng.');

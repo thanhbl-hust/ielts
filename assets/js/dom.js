@@ -72,5 +72,31 @@
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2500);
   }
 
+  /* Ngay sau khi trang được cập nhật, trình duyệt có thể còn giữ vài file cũ lẫn với file mới,
+     làm trang lỗi và trống trơn. Lỗi xảy ra khi trang chưa hiện xong (body chưa có class "ready")
+     thì tải lại một lần bằng địa chỉ mới (thêm r=) để lấy đủ bản mới; vẫn lỗi thì báo cho người dùng. */
+  function withoutRetry() {
+    var url = new URL(location.href);
+    url.searchParams.delete('r');
+    return url.href;
+  }
+  window.addEventListener('error', function () {
+    if (document.body.classList.contains('ready')) return;
+    var url = new URL(location.href);
+    if (!url.searchParams.has('r')) {
+      url.searchParams.set('r', Date.now());
+      location.replace(url.href);
+      return;
+    }
+    document.body.classList.add('failed');
+    document.querySelector('main').replaceChildren(h('div', { class: 'empty' },
+      h('p', {}, 'Trang chưa tải được. Bạn thử tải lại trang nhé.'),
+      h('a', { class: 'btn btn-primary', href: withoutRetry() }, 'Tải lại')));
+  });
+  /* Hiện xong thì bỏ r= khỏi địa chỉ, để lần lỗi sau vẫn được tự tải lại. */
+  window.addEventListener('load', function () {
+    if (document.body.classList.contains('ready') && /[?&]r=/.test(location.search)) history.replaceState(history.state, '', withoutRetry());
+  });
+
   I.dom = { h: h, inline: inline, wrapMarks: wrapMarks, icon: icon, asDownload: asDownload, toast: toast };
 })();

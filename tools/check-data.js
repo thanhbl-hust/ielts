@@ -48,6 +48,8 @@ function checkTest(test, entry, isFixture) {
   if (entry) {
     const same = (name, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) err(`data/index.js: "${name}" là ${JSON.stringify(a)}, trong file đề là ${JSON.stringify(b)}`); };
     if (typeof entry.release_solution !== 'boolean') err('data/index.js: "release_solution" phải là true hoặc false');
+    const day = new Date(entry.date + 'T00:00:00Z');
+    if (!/^\d{4}-\d\d-\d\d$/.test(entry.date) || isNaN(day) || day.toISOString().slice(0, 10) !== entry.date) err('data/index.js: "date" phải là ngày có thật, dạng "2026-12-16"');
     same('title', entry.title, test.title);
     same('pdf', entry.pdf, test.pdf);
     same('skill', entry.skill, test.skill);

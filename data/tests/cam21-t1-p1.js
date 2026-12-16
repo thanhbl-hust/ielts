@@ -6,7 +6,7 @@ window.IELTS_DATA.tests["cam21-t1-p1"] = {
   skill: "reading",
   title: "The Davies Sisters",
   source: { book: "Cambridge 21", test: 1, part: 1 },
-  pdf: "assets/pdf/cam21-t1-p1.pdf",
+  pdf: "assets/pdf/IELTS_161226_Reading_task_1.pdf",
   intro: "You should spend about 20 minutes on <b>Questions 1–13</b>, which are based on Reading Passage 1 below.",
 
   passage: {
