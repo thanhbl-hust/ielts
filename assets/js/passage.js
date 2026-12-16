@@ -17,8 +17,7 @@
     return [btn, text];
   }
 
-  /* opts.translate: có hiện nút dịch từng câu không. */
-  I.renderPassage = function (test, root, opts) {
+  I.renderPassage = function (test, root) {
     var blocks = T.passageBlocks(test.passage), tokens = [], notes = [];
     var phrases = (test.glossary && test.glossary.phrases) || [];
 
@@ -34,7 +33,7 @@
       });
       var current = null, host = line;
       function endSentence() {
-        if (current && current.vi && opts.translate) line.append.apply(line, translator(current.vi));
+        if (current && current.vi) line.append.apply(line, translator(current.vi));
       }
 
       T.tokenize(parsed.plain).forEach(function (tok) {

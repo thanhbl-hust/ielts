@@ -34,8 +34,8 @@ Nếu dựng ở repo khác: vào **Settings → Pages**, mục *Source* chọn 
 
 Trong `data/index.js`, mỗi đề có biến `release_solution`:
 
-- `true`: xem được lời giải, bản dịch câu hỏi và bản dịch từng câu trong bài đọc.
-- `false`: chỉ tra từng từ trong bài đọc. Bấm "Xem lời giải" thì hiện thông báo "Chưa release".
+- `true`: xem được lời giải và bản dịch câu hỏi.
+- `false`: chỉ tra từ và dịch từng câu trong bài đọc. Bấm "Xem lời giải" thì hiện thông báo "Chưa release".
 
 Biến này chỉ ẩn lời giải trên giao diện. Đáp án vẫn nằm trong file dữ liệu, người rành kỹ thuật mở file ra là thấy.
 
