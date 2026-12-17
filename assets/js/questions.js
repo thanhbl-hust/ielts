@@ -10,18 +10,17 @@
   function optionOf(o) { return Array.isArray(o) ? { value: o[0], text: o[1] || '' } : { value: o, text: '' }; }
 
   /* ---- Nút mở lời giải cho một hoặc vài câu ----
-     paint(open): phần hiển thị riêng của từng dạng (điền từ vào chỗ trống, đánh dấu lựa chọn đúng).
-     numbered: ghi số câu lên nút, khi một dòng có nhiều chỗ trống. */
-  function solver(ctx, qs, paint, numbered) {
+     paint(open): phần hiển thị riêng của từng dạng (điền từ vào chỗ trống, đánh dấu lựa chọn đúng). */
+  function solver(ctx, qs, paint) {
     var slot = h('div', { class: 'ex-slot' }), name = 'lời giải câu ' + qs.join(', ');
-    var btn = h('button', { type: 'button', class: 'sol-btn', onclick: function () {
+    var btn = h('button', { type: 'button', class: 'sol-btn', lang: 'vi', onclick: function () {
       if (ctx.released) set(!slot.firstChild, true); else ctx.onLocked();
     } });
 
     function set(open, byUser) {
       if (open === !!slot.firstChild && btn.textContent) return;
       slot.replaceChildren.apply(slot, open ? qs.map(function (q) { return I.explainPanel(ctx.test, q, ctx.onEvidence); }) : []);
-      btn.textContent = (open ? 'Ẩn lời giải' : 'Xem lời giải') + (numbered ? ' ' + qs.join(', ') : '');
+      btn.textContent = open ? 'Ẩn lời giải' : 'Xem lời giải';
       btn.setAttribute('aria-label', (open ? 'Ẩn ' : 'Xem ') + name);
       btn.setAttribute('aria-expanded', String(open));
       if (paint) paint(open);
@@ -59,23 +58,23 @@
     return el;
   }
 
-  /* ---- Các dạng điền từ ---- */
+  /* ---- Các dạng điền từ ----
+     Nút lời giải nằm ngay sau chỗ trống của câu đó; khung lời giải mở bên dưới dòng (bảng: bên dưới bảng). */
   function gapLine(ctx, tag, item, slotHost) {
-    var btns = [], slots = [], parts = T.splitGaps(item.text);
-    var many = parts.filter(function (p) { return p.q; }).length > 1;
-    var en = parts.map(function (p) {
+    var slots = [];
+    var en = T.splitGaps(item.text).map(function (p) {
       if (!p.q) return inline(p);
       var blank = h('span', { class: 'gap-blank' });
       var s = solver(ctx, [p.q], function (open) {
         blank.textContent = open ? ctx.test.answers[p.q].answer : '';
         blank.classList.toggle('filled', open);
-      }, many);
-      btns.push(s.btn);
+      });
       slots.push(s.slot);
-      return h('span', { class: 'gap' }, h('b', { class: 'gap-num' }, p.q), blank);
+      // Số câu, chỗ trống và nút đi liền một khối (.gap không ngắt dòng), để nút không bị đẩy xuống dòng dưới.
+      return h('span', { class: 'gap' }, h('b', { class: 'gap-num' }, p.q), blank, s.btn);
     });
     if (slotHost) { slotHost.append.apply(slotHost, slots); slots = []; }
-    return line(tag, 'notes-line', en, item.vi, { btns: btns, slots: slots });
+    return line(tag, 'notes-line', en, item.vi, { btns: [], slots: slots });
   }
   function gapTable(ctx, table) {
     var slots = h('div', { class: 'table-slots' });
