@@ -14,7 +14,7 @@ Website tĩnh: tải đề PDF và xem lời giải. **Không có chức năng l
 | File | Vai trò |
 |---|---|
 | `index.html`, `assets/js/home.js` | Trang chủ, danh sách đề |
-| `solution.html?id=<id>`, `assets/js/solution-page.js` | Trang lời giải |
+| `solution.html?id=<id>`, `assets/js/solution-page.js` | Trang lời giải. Câu hỏi chia tab theo nhóm, mỗi lần hiện 1 nhóm (các nhóm khác chỉ bị ẩn, nên lời giải / bản dịch đang mở vẫn giữ). Nhóm đang xem ghi vào địa chỉ trang: `solution.html?id=<id>#q8-13`. "Mở tất cả lời giải" chỉ áp dụng cho nhóm đang xem |
 | `assets/js/text.js` | Tách từ, tra glossary, tìm câu trích, đọc số. Dùng chung với script kiểm tra |
 | `assets/js/passage.js`, `tooltip.js` | Hiển thị bài đọc, tô vàng, tra từ |
 | `assets/js/questions.js`, `explain.js` | Hiển thị câu hỏi, nút dịch, khung lời giải |
@@ -51,6 +51,8 @@ Bài đọc tách theo từng câu, mỗi câu kèm bản dịch `vi` cho nút "
 ### groups
 
 Chung: `type, from, to, instructions: [{ text, vi }]`.
+
+Mỗi nhóm thành 1 tab, nhãn tự tạo từ `from`, `to` và `type`, ví dụ "Q1–7 · Điền từ". Thêm nhóm chỉ cần thêm 1 phần tử vào `groups`, không sửa code. Tên ngắn của từng dạng nằm ở `SHORT_TYPE_LABELS` trong `assets/js/text.js`; có dạng mới thì thêm tên vào đó.
 
 | `type` | Khai báo thêm |
 |---|---|
@@ -111,7 +113,7 @@ Ví dụ yêu cầu: "thêm Test 1 Passage 2 từ file X", hoặc chỉ đưa s�
 6. Viết `data/tests/<id>.js`, thêm 1 dòng vào `data/index.js` với `date` và `release_solution: false`. Chỉ đổi sang `true` khi chủ dự án yêu cầu.
 7. Chạy `node tools/check-data.js` và sửa tới khi hết lỗi ✗; đọc kỹ các dòng `!`.
 8. Đối chiếu lại bản chép với lớp chữ OCR (`tools/pdf.py text`): mỗi chỗ khác nhau phải là lỗi của OCR.
-9. Mở trang thử: không lỗi console, mở đủ lời giải, tô vàng đúng câu, màn hình hẹp không tràn ngang.
+9. Mở trang thử: không lỗi console, mở đủ lời giải ở từng tab nhóm, tô vàng đúng câu, màn hình hẹp không tràn ngang.
 10. Xóa `tmp/`. Tóm tắt cho người dùng, không kèm đáp án.
 
 ### Cambridge 21: số trang trong file PDF (= số trang in + 1)

@@ -166,14 +166,22 @@
   }
 
   /* opts: {test, released, onLocked(), onEvidence(quotes), onToggle(qs, open)}.
-     Chưa release: ẩn các nút dịch, bấm mở lời giải thì gọi onLocked. Trả về cách mở / ẩn tất cả lời giải. */
+     Chưa release: ẩn các nút dịch, bấm mở lời giải thì gọi onLocked.
+     Trả về các nhóm ({group, key, el}) và cách mở / ẩn tất cả lời giải của một nhóm (gi) hoặc cả bài (bỏ trống gi). */
   I.renderQuestions = function (opts, root) {
     var ctx = Object.assign({ solvers: [] }, opts);
+    var groups = ctx.test.groups.map(function (g) {
+      var first = ctx.solvers.length, el = group(ctx, g), key = T.groupKey(g);
+      el.id = 'group-' + key;
+      return { group: g, key: key, el: el, solvers: ctx.solvers.slice(first) };
+    });
     root.classList.toggle('locked', !ctx.released);
-    root.replaceChildren.apply(root, ctx.test.groups.map(function (g) { return group(ctx, g); }));
+    root.replaceChildren.apply(root, groups.map(function (x) { return x.el; }));
+    function pick(gi) { return gi == null ? ctx.solvers : groups[gi].solvers; }
     return {
-      setAll: function (open) { ctx.solvers.forEach(function (s) { s.set(open); }); },
-      allOpen: function () { return ctx.solvers.every(function (s) { return s.isOpen(); }); }
+      groups: groups,
+      setAll: function (open, gi) { pick(gi).forEach(function (s) { s.set(open); }); },
+      allOpen: function (gi) { return pick(gi).every(function (s) { return s.isOpen(); }); }
     };
   };
 })();

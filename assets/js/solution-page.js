@@ -45,7 +45,7 @@
     $('hl-back').addEventListener('click', function () { showTab('questions'); });
 
     /* ---- Câu hỏi và lời giải ---- */
-    var released = entry.release_solution === true;
+    var released = entry.release_solution === true, current = 0;
     function showLocked() { I.dom.toast('Chưa release'); }
     var questions = I.renderQuestions({
       test: test,
@@ -62,18 +62,68 @@
       }
     }, $('questions'));
 
+    /* "Mở tất cả lời giải" chỉ áp dụng cho nhóm đang xem. */
     function showAllState() {
-      var open = questions.allOpen();
+      var open = questions.allOpen(current);
       $('all').textContent = open ? 'Ẩn tất cả lời giải' : 'Mở tất cả lời giải';
       $('all').setAttribute('aria-pressed', String(open));
     }
     $('all').addEventListener('click', function () {
       if (!released) { showLocked(); return; }
-      questions.setAll(!questions.allOpen());
+      questions.setAll(!questions.allOpen(current), current);
       unmark();
       showAllState();
     });
-    showAllState();
+
+    /* ---- Mỗi lần hiện một nhóm câu hỏi; nhóm đang xem ghi vào địa chỉ trang (#q8-13) ----
+       Các nhóm khác chỉ bị ẩn đi nên lời giải và bản dịch đang mở vẫn giữ nguyên khi quay lại. */
+    var groups = questions.groups, bar = $('group-tabs');
+    var tabs = groups.map(function (x, i) {
+      x.el.setAttribute('role', 'tabpanel');
+      x.el.setAttribute('aria-labelledby', 'gtab-' + x.key);
+      return h('button', {
+        type: 'button', role: 'tab', id: 'gtab-' + x.key, 'aria-controls': x.el.id, lang: 'vi',
+        onclick: function () { showGroup(i, true); }
+      }, T.groupLabel(x.group));
+    });
+    bar.replaceChildren.apply(bar, tabs);
+    bar.hidden = groups.length < 2;
+    bar.addEventListener('keydown', function (e) {
+      var to = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: groups.length - 1 }[e.key];
+      if (to == null) return;
+      e.preventDefault();
+      showGroup(Math.max(0, Math.min(groups.length - 1, to)), true);
+      tabs[current].focus();
+    });
+    if (groups.length > 1) groups.forEach(function (x, i) {
+      x.el.append(h('nav', { class: 'group-nav', 'aria-label': 'Chuyển nhóm câu hỏi' },
+        i > 0 ? h('button', { type: 'button', class: 'btn btn-small', onclick: function () { showGroup(i - 1, true); } }, '← Nhóm trước') : null,
+        i < groups.length - 1 ? h('button', { type: 'button', class: 'btn btn-small group-next', onclick: function () { showGroup(i + 1, true); } }, 'Nhóm tiếp →') : null));
+    });
+    function groupFromUrl() {
+      var key = decodeURIComponent(location.hash.slice(1));
+      var i = groups.findIndex(function (x) { return x.key === key; });
+      return i < 0 ? 0 : i;
+    }
+    function showGroup(i, byUser) {
+      current = i;
+      groups.forEach(function (x, j) {
+        x.el.hidden = j !== i;
+        tabs[j].setAttribute('aria-selected', String(j === i));
+        tabs[j].tabIndex = j === i ? 0 : -1;
+      });
+      // Tab đang chọn luôn nằm trong vùng nhìn thấy của thanh tab (màn hẹp cuộn ngang).
+      var t = tabs[i];
+      if (t.offsetLeft < bar.scrollLeft || t.offsetLeft + t.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = t.offsetLeft - 8;
+      unmark();
+      showAllState();
+      if (byUser) {
+        if (groups.length > 1) history.replaceState(history.state, '', '#' + groups[i].key);
+        $('panel-questions').scrollTop = 0;
+      }
+    }
+    window.addEventListener('hashchange', function () { showGroup(groupFromUrl(), false); });
+    showGroup(groupFromUrl(), false);
 
     /* ---- Tab trên màn hình hẹp ---- */
     function showTab(name) {

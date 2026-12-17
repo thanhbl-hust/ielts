@@ -30,6 +30,27 @@
     'matching-sentence-endings': 'Matching sentence endings'
   };
 
+  /* Tên ngắn trên tab chọn nhóm câu hỏi ("Q1–7 · Điền từ"). Thêm dạng mới thì thêm tên ở đây. */
+  var SHORT_TYPE_LABELS = {
+    'note-completion': 'Điền từ',
+    'sentence-completion': 'Điền từ',
+    'summary-completion': 'Điền từ',
+    'table-completion': 'Điền từ',
+    'flow-chart-completion': 'Điền từ',
+    'short-answer': 'Trả lời ngắn',
+    'true-false-not-given': 'True/False/NG',
+    'yes-no-not-given': 'Yes/No/NG',
+    'multiple-choice': 'Trắc nghiệm',
+    'matching-information': 'Nối thông tin',
+    'matching-headings': 'Nối tiêu đề',
+    'matching-features': 'Nối đặc điểm',
+    'matching-sentence-endings': 'Nối vế câu'
+  };
+  function groupKey(g) { return 'q' + g.from + (g.to === g.from ? '' : '-' + g.to); }
+  function groupLabel(g) {
+    return 'Q' + g.from + (g.to === g.from ? '' : '–' + g.to) + ' · ' + (SHORT_TYPE_LABELS[g.type] || TYPE_LABELS[g.type] || g.type);
+  }
+
   function kindOf(type) {
     if (/completion$|^short-answer$/.test(type)) return 'gap';
     if (type === 'true-false-not-given' || type === 'yes-no-not-given') return 'judge';
@@ -282,7 +303,7 @@
   }
 
   return {
-    POS_LABELS: POS_LABELS, TYPE_LABELS: TYPE_LABELS, kindOf: kindOf, fold: fold, parseInline: parseInline,
+    POS_LABELS: POS_LABELS, TYPE_LABELS: TYPE_LABELS, SHORT_TYPE_LABELS: SHORT_TYPE_LABELS, groupKey: groupKey, groupLabel: groupLabel, kindOf: kindOf, fold: fold, parseInline: parseInline,
     tokenize: tokenize, lookupWord: lookupWord, findAll: findAll, findPhrases: findPhrases, findQuote: findQuote,
     sensesAt: sensesAt, describeNumber: describeNumber, splitGaps: splitGaps, contentLines: contentLines,
     questionList: questionList, passageBlocks: passageBlocks, answerForms: answerForms, sourceLabel: sourceLabel
