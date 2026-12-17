@@ -5,5 +5,5 @@
                      false = chỉ cho tra từ và dịch từng câu trong bài đọc; bấm "Xem lời giải" thì báo "Chưa release";
                              trang chủ gắn nhãn "Solution Not Released" */
 window.IELTS_DATA = { tests: {}, index: [
-  { id: "cam21-t1-p1", skill: "reading", book: "Cambridge 21", test: 1, part: 1, title: "The Davies Sisters", date: "2026-12-16", questions: 13, types: ["note-completion", "true-false-not-given"], pdf: "assets/pdf/IELTS_161226_Reading_task_1.pdf", release_solution: false },
+  { id: "cam21-t1-p1", skill: "reading", book: "Cambridge 21", test: 1, part: 1, title: "The Davies Sisters", date: "2026-12-16", questions: 13, types: ["note-completion", "true-false-not-given"], pdf: "assets/pdf/IELTS_161226_Reading_task_1.pdf", release_solution: true },
 ] };
