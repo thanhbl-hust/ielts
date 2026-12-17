@@ -295,6 +295,24 @@
     return out;
   }
 
+  /* Câu trích nằm ở đâu trong bài: "Đoạn C" khi đề có chữ cái đầu đoạn (đoạn không có chữ cái thuộc mục phía trên),
+     "Đoạn 3" khi đề không có. Không tìm thấy thì trả về null. */
+  function paragraphOf(passage, quote) {
+    var blocks = passageBlocks(passage), q = fold(quote), n = 0, label = null;
+    var lettered = passage.paragraphs.some(function (p) { return p.label; });
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (b.role === 'para') { n++; if (b.label) label = b.label; }
+      if (fold(parseInline(b.src).plain).indexOf(q) === -1) continue;
+      if (b.role === 'para') return lettered ? (label ? 'Đoạn ' + label : 'Đoạn mở đầu') : 'Đoạn ' + n;
+      if (b.role === 'subtitle') return 'Đoạn giới thiệu dưới tên bài';
+      if (b.role === 'footnote') return 'Chú thích cuối bài';
+      if (b.role === 'heading') return 'Tiêu đề trong bài';
+      return null;
+    }
+    return null;
+  }
+
   /* Mọi cách viết đáp án được chấp nhận: "mining" hoặc "a carpenter / carpenter". */
   function answerForms(key) { return [key.answer].concat(key.accept || []); }
 
@@ -303,7 +321,8 @@
   }
 
   return {
-    POS_LABELS: POS_LABELS, TYPE_LABELS: TYPE_LABELS, SHORT_TYPE_LABELS: SHORT_TYPE_LABELS, groupKey: groupKey, groupLabel: groupLabel, kindOf: kindOf, fold: fold, parseInline: parseInline,
+    POS_LABELS: POS_LABELS, TYPE_LABELS: TYPE_LABELS, SHORT_TYPE_LABELS: SHORT_TYPE_LABELS, groupKey: groupKey, groupLabel: groupLabel,
+    paragraphOf: paragraphOf, kindOf: kindOf, fold: fold, parseInline: parseInline,
     tokenize: tokenize, lookupWord: lookupWord, findAll: findAll, findPhrases: findPhrases, findQuote: findQuote,
     sensesAt: sensesAt, describeNumber: describeNumber, splitGaps: splitGaps, contentLines: contentLines,
     questionList: questionList, passageBlocks: passageBlocks, answerForms: answerForms, sourceLabel: sourceLabel

@@ -172,6 +172,8 @@ li.notes-line::before { content: "•"; position: absolute; left: .2em; }
 .quote:hover { background: #ffec91; }
 .quote + .quote { margin-top: 6px; }
 .quote-go { display: block; margin-top: 3px; color: var(--accent); font: 600 13px/1.4 var(--ui); text-decoration: underline; text-underline-offset: 3px; }
+.quote-where { display: inline-block; margin-right: .6em; padding: 0 6px; border-radius: 3px; background: var(--paper); color: var(--ink-2); text-decoration: none; }
+.ex-key { padding: 0 2px; border-radius: 2px; background: #ffd54a; color: inherit; font-weight: 700; box-shadow: inset 0 -2px 0 #d9a400; }
 .para-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .para-table th { color: var(--ink-2); font-size: 13.5px; font-weight: 600; }
 .para-table th, .para-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: break-word; }

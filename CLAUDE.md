@@ -17,7 +17,7 @@ Website tĩnh: tải đề PDF và xem lời giải. **Không có chức năng l
 | `solution.html?id=<id>`, `assets/js/solution-page.js` | Trang lời giải. Câu hỏi chia tab theo nhóm, mỗi lần hiện 1 nhóm (các nhóm khác chỉ bị ẩn, nên lời giải / bản dịch đang mở vẫn giữ). Nhóm đang xem ghi vào địa chỉ trang: `solution.html?id=<id>#q8-13`. "Mở tất cả lời giải" chỉ áp dụng cho nhóm đang xem |
 | `assets/js/text.js` | Tách từ, tra glossary, tìm câu trích, đọc số. Dùng chung với script kiểm tra |
 | `assets/js/passage.js`, `tooltip.js` | Hiển thị bài đọc, tô vàng, tra từ |
-| `assets/js/questions.js`, `explain.js` | Hiển thị câu hỏi, nút dịch, khung lời giải |
+| `assets/js/questions.js`, `explain.js` | Hiển thị câu hỏi, nút dịch, khung lời giải (tiêu đề "Câu N — Đáp án: …"; câu bằng chứng ghi kèm đoạn, tự tính từ vị trí câu trích trong bài; câu điền từ tự tô đáp án trong câu trích) |
 | `data/index.js` | Danh sách đề, mỗi đề 1 dòng. `date` = ngày của đề, hiện ở trang chủ. `release_solution: false` = khóa lời giải và nút dịch câu hỏi; tra từ và dịch từng câu trong bài đọc luôn mở; trang chủ gắn nhãn "Solution Not Released"; `true` thì nhãn xanh lá "Solution Released" |
 | `data/tests/<id>.js` | Dữ liệu một đề |
 | `tools/check-data.js` | Kiểm tra dữ liệu (Node, không cần cài gì) |
@@ -98,6 +98,7 @@ phrases: [{ text: "came into her inheritance", pos: "idiom", vi: "nhận đượ
 }
 ```
 
+- Không cần ghi đoạn nào: trang tự tìm câu trích trong bài và ghi "Đoạn C" (đề có chữ cái đầu đoạn) hoặc "Đoạn 3".
 - TRUE / YES: vì sao cùng ý. FALSE / NO: chỉ rõ chữ nào mâu thuẫn. NOT GIVEN: đoạn liên quan nhất là gì, thông tin nào bài không hề nhắc tới, bẫy ở đâu.
 
 ## Quy trình thêm đề
