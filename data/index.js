@@ -1,7 +1,7 @@
 /* Danh sách đề. Thêm đề mới = thêm 1 dòng ở đây + data/tests/<id>.js + file PDF trong assets/pdf/
    date: ngày của đề, dạng "năm-tháng-ngày"
    pdf: tên file ở đây cũng là tên file khi tải về
-   release_solution: true  = mở lời giải và bản dịch câu hỏi
+   release_solution: true  = mở lời giải và bản dịch câu hỏi; trang chủ gắn nhãn xanh lá "Solution Released"
                      false = chỉ cho tra từ và dịch từng câu trong bài đọc; bấm "Xem lời giải" thì báo "Chưa release";
                              trang chủ gắn nhãn "Solution Not Released" */
 window.IELTS_DATA = { tests: {}, index: [

@@ -18,7 +18,7 @@ Website tĩnh: tải đề PDF và xem lời giải. **Không có chức năng l
 | `assets/js/text.js` | Tách từ, tra glossary, tìm câu trích, đọc số. Dùng chung với script kiểm tra |
 | `assets/js/passage.js`, `tooltip.js` | Hiển thị bài đọc, tô vàng, tra từ |
 | `assets/js/questions.js`, `explain.js` | Hiển thị câu hỏi, nút dịch, khung lời giải |
-| `data/index.js` | Danh sách đề, mỗi đề 1 dòng. `date` = ngày của đề, hiện ở trang chủ. `release_solution: false` = khóa lời giải và nút dịch câu hỏi; tra từ và dịch từng câu trong bài đọc luôn mở; trang chủ gắn nhãn "Solution Not Released" |
+| `data/index.js` | Danh sách đề, mỗi đề 1 dòng. `date` = ngày của đề, hiện ở trang chủ. `release_solution: false` = khóa lời giải và nút dịch câu hỏi; tra từ và dịch từng câu trong bài đọc luôn mở; trang chủ gắn nhãn "Solution Not Released"; `true` thì nhãn xanh lá "Solution Released" |
 | `data/tests/<id>.js` | Dữ liệu một đề |
 | `tools/check-data.js` | Kiểm tra dữ liệu (Node, không cần cài gì) |
 | `tools/pdf.py` | Cắt trang, chụp ảnh trang, lấy lớp chữ OCR (Python + pymupdf) |

@@ -13,6 +13,7 @@
 .item-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 /* Nhãn kiểu label của GitHub: bo tròn hai đầu, viền và nền nhạt cùng tông với chữ. */
 .tag { padding: 0 8px; border: 1px solid #e8957a; border-radius: 2em; background: #fde8df; color: #a8391a; font-size: 12px; font-weight: 600; line-height: 20px; white-space: nowrap; }
+.tag-released { border-color: #7fcf95; background: #ddf4e4; color: #1a6b33; }
 .item h4 { font: 700 22px/1.3 var(--book); }
 .item h4 a { color: inherit; text-decoration: none; }
 .item h4 a:hover { text-decoration: underline; text-underline-offset: 4px; }

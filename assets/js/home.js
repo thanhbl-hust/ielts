@@ -19,7 +19,9 @@
     return h('li', { class: 'item' },
       h('div', { class: 'item-title', lang: 'en' },
         h('h4', {}, h('a', { href: url }, e.title)),
-        e.release_solution === true ? null : h('span', { class: 'tag' }, 'Solution Not Released')),
+        e.release_solution === true
+          ? h('span', { class: 'tag tag-released' }, 'Solution Released')
+          : h('span', { class: 'tag' }, 'Solution Not Released')),
       h('p', { class: 'item-source' }, T.sourceLabel(e)),
       h('p', { class: 'item-meta' }, e.questions + ' câu · ' + e.types.map(function (t) { return T.TYPE_LABELS[t] || t; }).join(', ')),
       e.date ? h('p', { class: 'item-meta' }, 'Ngày: ', h('time', { datetime: e.date }, e.date.split('-').reverse().join('/'))) : null,
