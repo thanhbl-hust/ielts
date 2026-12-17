@@ -23,6 +23,7 @@ Website tĩnh: tải đề PDF và xem lời giải. **Không có chức năng l
 | `tools/check-data.js` | Kiểm tra dữ liệu (Node, không cần cài gì) |
 | `tools/pdf.py` | Cắt trang, chụp ảnh trang, lấy lớp chữ OCR (Python + pymupdf) |
 | `tools/stamp.js` | Lúc deploy, gắn `?v=<commit>` vào mọi file JS/CSS trong HTML để trình duyệt không dùng lẫn file cũ với file mới. Đừng tự viết `?v=` vào HTML. Thêm trang HTML mới thì trang phải thêm class `ready` vào body khi hiện xong (`dom.js` dựa vào đó để tự tải lại khi lỗi) |
+| `assets/icons/` | Favicon: `favicon.svg` (bản gốc, chữ IELTS vẽ bằng khối), `favicon-32.png` và `apple-touch-icon.png` (180px, góc vuông) xuất từ SVG bằng Chrome. Trang HTML mới thì chép 3 dòng `<link rel="icon"…>` từ `index.html` |
 | `tools/fixtures/all-types.js` | Đề mẫu tự viết, có đủ mọi dạng câu hỏi |
 | `.github/workflows/deploy.yml` | Push lên `main` → kiểm tra dữ liệu → deploy GitHub Pages. Repo public: không commit gì riêng tư |
 
