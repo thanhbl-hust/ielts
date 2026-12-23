@@ -257,7 +257,7 @@
   function contentLines(content) {
     var out = [];
     (content.sections || []).forEach(function (s) { (s.items || []).forEach(function (it) { out.push(it); }); });
-    if (content.table) content.table.rows.forEach(function (row) { row.forEach(function (c) { out.push(c); }); });
+    if (content.table) content.table.rows.forEach(function (row) { row.forEach(function (c) { [].concat(c).forEach(function (x) { out.push(x); }); }); });
     return out;
   }
 

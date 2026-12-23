@@ -58,7 +58,7 @@ Mỗi nhóm thành 1 tab, nhãn tự tạo từ `from`, `to` và `type`, ví d�
 | `type` | Khai báo thêm |
 |---|---|
 | `note-` / `sentence-` / `summary-` / `flow-chart-completion`, `short-answer` | `maxWords` (thêm `numberAllowed: true` nếu "AND/OR A NUMBER"), `content: { title, titleVi, sections: [{ heading, headingVi, items: [{ text, vi }] }] }` |
-| `table-completion` | `maxWords`, `content: { table: { head, headVi, rows: [[{ text, vi }]] } }` |
+| `table-completion` | `maxWords`, `content: { table: { head, headVi, rows: [[{ text, vi }]] } }`. Ô có nhiều dòng gạch đầu dòng (“• …”) thì viết ô là mảng `[{ text, vi }, …]`. Có thể thêm `title, titleVi` cho tên bảng |
 | Điền từ có danh sách cho sẵn | thêm `options: [["A", "từ"]]`, bỏ `maxWords`; đáp án là chữ cái |
 | `true-false-not-given`, `yes-no-not-given` | `options: [["TRUE", "if…"]]`, `items: [{ q, text, vi }]` |
 | `multiple-choice` | `items: [{ q, text, vi, options: [["A", "…"]] }]`; chọn 2 thì `q: [20, 21]` |

@@ -124,6 +124,10 @@ li.notes-line::before { content: "•"; position: absolute; left: .2em; }
 .notes-table { width: 100%; border-collapse: collapse; }
 .notes-table th, .notes-table td { padding: 8px 10px; border: 1px solid var(--line-2); text-align: left; vertical-align: top; }
 .notes-table .notes-line { margin-top: 0; }
+.cell-list li + li { margin-top: 8px; }
+.gap-core { white-space: nowrap; }   /* số câu luôn đi liền chỗ trống */
+/* Trong ô bảng, nút lời giải được xuống dòng khi ô hẹp, để bảng nhiều cột không tràn ngang. */
+.notes-table .gap { white-space: normal; }
 
 .gap { white-space: nowrap; }
 .gap-num { margin-right: 5px; }

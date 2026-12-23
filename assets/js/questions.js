@@ -71,7 +71,8 @@
       });
       slots.push(s.slot);
       // Số câu, chỗ trống và nút đi liền một khối (.gap không ngắt dòng), để nút không bị đẩy xuống dòng dưới.
-      return h('span', { class: 'gap' }, h('b', { class: 'gap-num' }, p.q), blank, s.btn);
+      // Riêng trong ô bảng, nút được xuống dòng khi ô hẹp; số câu và chỗ trống (.gap-core) vẫn luôn liền nhau.
+      return h('span', { class: 'gap' }, h('span', { class: 'gap-core' }, h('b', { class: 'gap-num' }, p.q), blank), s.btn);
     });
     if (slotHost) { slotHost.append.apply(slotHost, slots); slots = []; }
     return line(tag, 'notes-line', en, item.vi, { btns: [], slots: slots });
@@ -83,7 +84,12 @@
         return h('th', {}, line('div', '', inline(t), (table.headVi || [])[i]));
       }))) : null,
       h('tbody', {}, table.rows.map(function (r) {
-        return h('tr', {}, r.map(function (cell) { return h('td', {}, gapLine(ctx, 'div', cell, slots)); }));
+        return h('tr', {}, r.map(function (cell) {
+          // Ô là mảng = nhiều dòng có gạch đầu dòng, như các ô "• …" trong đề gốc.
+          return h('td', {}, Array.isArray(cell)
+            ? h('ul', { class: 'cell-list' }, cell.map(function (x) { return gapLine(ctx, 'li', x, slots); }))
+            : gapLine(ctx, 'div', cell, slots));
+        }));
       })))), slots];
   }
   function gapContent(ctx, g) {
