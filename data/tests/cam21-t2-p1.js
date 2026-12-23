@@ -194,6 +194,70 @@ window.IELTS_DATA.tests["cam21-t2-p1"] = {
     }
   ],
 
+  /* Cấu trúc câu cho trang Luyện tập. blank = phần bị che trong bài điền, phải nằm trong đúng 1 câu của bài
+     (nhiều câu có thì thêm `at` để chọn câu). Chỉ lấy câu trong bài đọc, không lấy câu hỏi hay đáp án. */
+  structures: [
+    { pattern: "A, let alone B", vi: "A (đã khó / không thể), nói gì đến B",
+      note: "B là việc còn khó hơn A. Thường đứng sau câu phủ định hoặc mang nghĩa phủ định (impossible, can’t, hardly…). Hai vế song song: let alone + cùng dạng với A (ở đây là động từ nguyên mẫu: know … let alone imagine).",
+      blank: "let alone",
+      arrange: { vi: "Tôi còn chưa đọc bài báo, nói gì đến chuyện viết bài phân tích.", en: "I haven’t read the article, let alone written a review." },
+      translate: { vi: "Rất khó để hiểu tiếng Anh học thuật, nói gì đến việc dịch nó.", en: "It is difficult to understand academic English, let alone translate it." } },
+
+    { pattern: "That said, …", vi: "Dù vậy, … / Nói vậy nhưng …",
+      note: "Đứng đầu câu, nối với câu trước bằng ý trái ngược nhẹ, giống however / nevertheless nhưng tự nhiên hơn. Luôn có dấu phẩy sau That said.",
+      blank: "That said,",
+      arrange: { vi: "Kế hoạch này đắt. Dù vậy, nó rất hiệu quả.", en: "The plan is expensive. That said, it is very effective." },
+      translate: { vi: "Thành phố này đông đúc. Dù vậy, nó vẫn là một nơi tuyệt vời để sống.", en: "The city is crowded. That said, it is still a great place to live." } },
+
+    { pattern: "It is believed that + S + V", vi: "Người ta tin rằng …",
+      note: "Câu bị động khách quan, rất hay gặp trong bài đọc và dùng tốt trong Writing. Cùng kiểu: It is thought / said / known / estimated that … (bài này còn có It’s thought that …).",
+      blank: "It is believed that",
+      arrange: { vi: "Người ta tin rằng ngủ đủ giấc giúp cải thiện trí nhớ.", en: "It is believed that enough sleep improves memory." },
+      translate: { vi: "Người ta tin rằng âm nhạc có thể giảm căng thẳng.", en: "It is believed that music can reduce stress." } },
+
+    { pattern: "would have + V3", vi: "hẳn là đã … (suy đoán về quá khứ)",
+      note: "Dùng khi suy luận điều gì gần như chắc chắn đã xảy ra trong quá khứ, dù không có bằng chứng trực tiếp. Khác với must have + V3 (chắc chắn hơn) và might have + V3 (có thể đã).",
+      blank: "would have needed",
+      arrange: { vi: "Những người nông dân đầu tiên hẳn đã cần các công cụ đơn giản.", en: "The first farmers would have needed simple tools." },
+      translate: { vi: "Người cổ đại hẳn đã dùng các vì sao để định hướng.", en: "Ancient people would have used the stars to navigate." } },
+
+    { pattern: "as though + S + were …", vi: "như thể … (điều không có thật)",
+      note: "Sau as though / as if, dùng “were” cho mọi ngôi khi nói điều không có thật (giả định). Ở đây con bạch tuộc không thật sự bị tấn công.",
+      blank: "as though he were", at: "as though he were being attacked",
+      arrange: { vi: "Anh ấy nói chuyện như thể anh ấy là sếp.", en: "He talks as though he were the boss." },
+      translate: { vi: "Cô ấy nói như thể cô ấy là chuyên gia.", en: "She speaks as though she were an expert." } },
+
+    { pattern: "be quick to + V", vi: "nhanh chóng làm gì (thường là quá vội)",
+      note: "Hay mang ý phê phán nhẹ: làm điều gì vội vàng, chưa đủ cơ sở. Trái nghĩa: be slow to + V.",
+      blank: "We are quick to",
+      arrange: { vi: "Mọi người thường nhanh chóng đổ lỗi cho người khác.", en: "People are often quick to blame others." },
+      translate: { vi: "Các công ty thường vội vàng chạy theo xu hướng mới.", en: "Companies are often quick to follow new trends." } },
+
+    { pattern: "That goes for … too", vi: "Điều đó cũng đúng với …",
+      note: "Dùng để mở rộng nhận xét ở câu trước sang một đối tượng khác, tránh lặp lại cả câu. Văn nói và văn viết bán trang trọng.",
+      blank: "That goes for",
+      arrange: { vi: "Trẻ em cần ngủ đủ giấc. Điều đó cũng đúng với người lớn.", en: "Children need enough sleep. That goes for adults too." },
+      translate: { vi: "Học sinh nên đọc nhiều hơn. Điều đó cũng đúng với giáo viên.", en: "Students should read more. That goes for teachers too." } },
+
+    { pattern: "succeed in + V-ing", vi: "làm thành công việc gì",
+      note: "Sau succeed là giới từ in + V-ing, không dùng succeed to + V. Danh từ: success in + V-ing.",
+      blank: "succeeded in recording",
+      arrange: { vi: "Các nhà khoa học đã tạo ra thành công một loại vắc-xin mới.", en: "Scientists succeeded in developing a new vaccine." },
+      translate: { vi: "Cô ấy đã thuyết phục thành công sếp tăng lương.", en: "She succeeded in persuading her boss to raise her salary." } },
+
+    { pattern: "as well as + N, S + V", vi: "ngoài … ra, cũng như …",
+      note: "as well as + danh từ (hoặc V-ing) đứng đầu câu = in addition to. Động từ chính chia theo chủ ngữ phía sau, không theo phần as well as.",
+      blank: "as well as outward behaviour",
+      arrange: { vi: "Ngoài tiền lương, công việc này còn mang lại kinh nghiệm quý giá.", en: "As well as a salary, this job offers valuable experience." },
+      translate: { vi: "Ngoài tiếng Anh, anh ấy còn nói được tiếng Pháp.", en: "As well as English, he speaks French." } },
+
+    { pattern: "It is likely that + S + V", vi: "Có lẽ là … / Nhiều khả năng là …",
+      note: "Diễn đạt khả năng cao một cách khách quan, thay cho “maybe”. Cùng kiểu: It is possible that … (bài này dùng ở câu ngay sau), It is unlikely that …",
+      blank: "It is likely that",
+      arrange: { vi: "Nhiều khả năng giá nhà sẽ tăng vào năm sau.", en: "It is likely that house prices will rise next year." },
+      translate: { vi: "Nhiều khả năng công nghệ sẽ thay đổi cách chúng ta học.", en: "It is likely that technology will change the way we learn." } }
+  ],
+
   glossary: {
     words: {
       /* ---- Tên người, địa danh, tên riêng ---- */
