@@ -28,7 +28,8 @@
       h('div', { class: 'item-actions' },
         I.dom.asDownload(h('a', { class: 'btn btn-primary' }, icon('down'), 'Tải PDF'), e.pdf),
         h('a', { class: 'btn', href: e.pdf, target: '_blank', rel: 'noopener' }, icon('eye'), 'Xem PDF'),
-        h('a', { class: 'btn', href: url }, 'Xem lời giải')));
+        h('a', { class: 'btn', href: url }, 'Xem lời giải'),
+        h('a', { class: 'btn', href: 'vocab.html?src=' + encodeURIComponent(e.id) }, 'Luyện từ')));
   }
 
   if (!index.length) root.append(h('p', { class: 'empty' }, 'Chưa có đề nào. Xem README.md để thêm đề.'));

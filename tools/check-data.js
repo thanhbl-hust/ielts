@@ -11,6 +11,8 @@ const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
 const T = require('../assets/js/text.js');
+const V = require('../assets/js/vocab.js');
+const S = require('../assets/js/structures.js');
 
 const norm = s => T.fold(String(s).normalize('NFC')).toLowerCase().replace(/\s+/g, ' ').trim();
 
@@ -171,7 +173,25 @@ function checkTest(test, entry, isFixture) {
     if (!plains.some(p => T.findPhrases(p, test.glossary.phrases).some(h => h.phrase === ph))) err(`cụm "${ph.text}" không được gạch chân ở đâu cả (sai chữ, hoặc bị cụm dài hơn che)`);
   });
 
-  return { errors, warnings, stats: `${list.length} câu, ${distinct.size} từ khác nhau, ${Object.keys(words).length} mục từ, ${(test.glossary.phrases || []).length} cụm từ` };
+  // Trang Luyện từ dựng thẻ từ glossary: mỗi thẻ phải có câu trong bài và nghĩa.
+  const deck = V.cards(test), study = deck.list.filter(c => c.study);
+  deck.list.forEach(c => {
+    if (!c.ctx) err(`luyện từ: thẻ "${c.word}" không tìm được câu trong bài`);
+    if (!c.vi) err(`luyện từ: thẻ "${c.word}" thiếu nghĩa`);
+  });
+
+  // Cấu trúc câu (không bắt buộc): mỗi mục tìm được đúng 1 câu trong bài, đủ nghĩa và 2 câu luyện.
+  const structs = S.cards(test), patterns = new Set();
+  (test.structures || []).forEach((st, i) => {
+    const c = structs[i], name = `cấu trúc "${st.pattern || '#' + (i + 1)}"`;
+    if (!st.pattern || !st.vi || !st.blank) err(`${name}: thiếu pattern, vi hoặc blank`);
+    if (patterns.has(st.pattern)) err(`${name}: trùng`); patterns.add(st.pattern);
+    if (c.error) err(`${name}: blank/at ${c.error}`);
+    ['arrange', 'translate'].forEach(k => { if (!st[k] || !st[k].vi || !st[k].en) err(`${name}: thiếu ${k} { vi, en }`); });
+    if (st.arrange && st.arrange.en && new Set(S.tokens(st.arrange.en)).size < 3) err(`${name}: câu sắp xếp quá ngắn`);
+  });
+
+  return { errors, warnings, stats: `${list.length} câu, ${distinct.size} từ khác nhau, ${Object.keys(words).length} mục từ, ${(test.glossary.phrases || []).length} cụm từ, ${study.length} thẻ luyện từ, ${structs.length} cấu trúc câu` };
 }
 
 /* ---- Chạy ---- */

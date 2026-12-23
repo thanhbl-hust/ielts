@@ -13,6 +13,24 @@ Trang lời giải có:
 - **Dịch từng câu** trong bài đọc: bấm nút "dịch" ở cuối câu, bản dịch hiện ngay bên dưới.
 - **Dịch** phần điền từ, từng dòng hoặc cả nhóm. Bản dịch giữ nguyên chỗ trống, không lộ đáp án.
 - **Lời giải từng câu:** đáp án, câu bằng chứng (tô vàng trong bài), bảng đối chiếu cách diễn đạt, giải thích.
+- **Lưu từ:** trong khung tra từ, bấm "☆ Lưu từ" để đưa từ vào Sổ từ.
+
+Trang **Luyện tập** (nút "Luyện từ" ở mỗi đề, hoặc "Luyện từ vựng · Cấu trúc câu" ở đầu trang chủ), tab **Từ mới**:
+
+- Học từ **Sổ từ của tôi**, từ **một bài** (mọi từ và cụm từ trong bài, đã bỏ tên riêng, số và từ chức năng), hoặc **tất cả các bài**.
+- **Thẻ ghi nhớ:** xem từ và câu trong bài, lật thẻ để xem nghĩa, tự chấm "Nhớ rồi" / "Chưa nhớ". Phím tắt: Space lật thẻ, 1 / 2 để chấm.
+- **Trắc nghiệm nghĩa:** chọn 1 trong 4 nghĩa tiếng Việt. Phím tắt: 1–4 để chọn, Enter để sang thẻ sau.
+- Mỗi lượt tối đa 20 thẻ: thẻ cần ôn trước, rồi thẻ mới. Nhớ được thì thẻ quay lại sau 1, 3, 7, 14, 30 ngày; chưa nhớ thì gặp lại ngay trong lượt. Từ đã biết thì bấm "Đã biết" để không gặp lại.
+
+Tab **Cấu trúc câu**: các cấu trúc chọn từ câu trong bài đọc (ví dụ "A, let alone B", "It is believed that + S + V"). Mỗi cấu trúc có 3 bước:
+
+1. **Điền** phần còn thiếu vào câu trong bài (có bản dịch câu để gợi ý). Enter để kiểm tra.
+2. **Sắp xếp** các ô chữ thành câu mới theo nghĩa tiếng Việt cho sẵn.
+3. **Tự dịch** một câu tiếng Việt sang tiếng Anh, rồi so với câu mẫu.
+
+Xong thì tự chấm "Chưa nắm" / "Nắm rồi" (phím 1 / 2). Mỗi lượt tối đa 5 cấu trúc, ôn lại theo lịch giống thẻ từ.
+
+- Sổ từ và tiến độ lưu trong trình duyệt đang dùng: laptop và điện thoại không dùng chung; mở bằng file trên máy và mở trên web cũng là hai sổ riêng.
 
 ## Mở trên máy
 

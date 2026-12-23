@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luyện tập – Luyện IELTS Reading</title>
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/vocab.css">
+</head>
+<body class="vocab-page">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  </svg>
+
+  <header class="vbar">
+    <a class="icon-btn" href="index.html" aria-label="Về danh sách đề" title="Về danh sách đề"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></a>
+    <h1>Luyện tập</h1>
+  </header>
+
+  <main class="vmain">
+    <div class="area-tabs" role="tablist" aria-label="Nội dung luyện">
+      <button type="button" role="tab" id="area-words" data-area="words" aria-selected="true">Từ mới</button>
+      <button type="button" role="tab" id="area-struct" data-area="struct" aria-selected="false">Cấu trúc câu</button>
+    </div>
+    <section id="overview" aria-label="Chọn từ để luyện" hidden>
+      <div class="src-row">
+        <label for="source" id="source-label">Học từ</label>
+        <select id="source"></select>
+      </div>
+      <p class="hint" id="src-hint"></p>
+      <ul class="stats" id="stats"></ul>
+      <div class="start-row">
+        <div class="modes" role="group" aria-label="Cách luyện">
+          <button type="button" data-mode="cards" aria-pressed="true">Thẻ ghi nhớ</button>
+          <button type="button" data-mode="quiz" aria-pressed="false">Trắc nghiệm nghĩa</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="start">Bắt đầu</button>
+      </div>
+      <p class="hint" id="start-note"></p>
+
+      <div class="list-head">
+        <h2 id="list-title">Danh sách từ</h2>
+        <select id="filter" aria-label="Lọc danh sách từ"></select>
+      </div>
+      <ul class="words" id="words"></ul>
+    </section>
+
+    <section id="study" class="study" aria-label="Đang luyện" hidden></section>
+    <section id="done" class="done" aria-label="Kết quả lượt học" hidden></section>
+  </main>
+  <noscript><p class="empty">Trang này cần JavaScript để hiển thị.</p></noscript>
+
+  <script src="assets/js/text.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/dom.js"></script>
+  <script src="assets/js/vocab.js"></script>
+  <script src="assets/js/structures.js"></script>
+  <script src="data/index.js"></script>
+  <script src="assets/js/vocab-page.js"></script>
+</body>
+</html>

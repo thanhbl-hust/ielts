@@ -69,7 +69,7 @@
     /* ---- Bài đọc, tra từ ---- */
     if (test.intro) $('passage').append(h('p', { class: 'p-intro', lang: 'en' }, I.dom.inline(test.intro)));
     var passage = I.renderPassage(test, $('passage'));
-    var lookup = I.attachLookup({ root: $('passage'), passage: passage, glossary: test.glossary, scroller: $('panel-passage') });
+    var lookup = I.attachLookup({ root: $('passage'), passage: passage, glossary: test.glossary, scroller: $('panel-passage'), testId: entry.id });
 
     /* ---- Tô vàng câu bằng chứng ---- */
     function mark(quotes) { $('hl-bar').hidden = !passage.highlight(quotes); }

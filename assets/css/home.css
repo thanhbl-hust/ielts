@@ -3,6 +3,7 @@
 .stamp { display: inline-block; margin-bottom: 18px; padding: 4px 12px 4px 14px; background: var(--ink); color: #fff; font-size: 14px; letter-spacing: .16em; }
 .masthead h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
 .lead { margin-top: 10px; color: var(--ink-2); }
+.masthead-links { margin-top: 16px; }
 
 .list { padding-bottom: 72px; }
 .book > h2 { padding-bottom: 8px; border-bottom: 2px solid var(--ink); font-size: 22px; }

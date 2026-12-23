@@ -24,7 +24,7 @@ jobs:
       - name: Gom file của trang
         run: |
           mkdir _site
-          cp -r index.html solution.html assets data _site/
+          cp -r index.html solution.html vocab.html assets data _site/
       # Gắn ?v=<commit> vào các file JS/CSS, để trình duyệt không dùng lẫn file cũ trong bộ nhớ đệm với file mới.
       - name: Gắn phiên bản cho file JS/CSS
         run: node tools/stamp.js _site "${GITHUB_SHA::7}"

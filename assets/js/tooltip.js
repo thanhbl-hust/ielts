@@ -10,6 +10,9 @@
     var tip = h('div', { class: 'tip', id: 'word-tip', role: 'tooltip', hidden: true });
     document.body.append(tip);
     var enabled = false, current = null, cursor = 0, showTimer, hideTimer;
+    // Nút lưu vào Sổ từ: chỉ có khi trang báo đề nào (testId) và đã nạp vocab.js.
+    var testId = opts.testId, V = I.vocab, keyOf = new Map();
+    Object.keys(glossary.words || {}).forEach(function (k) { keyOf.set(glossary.words[k], k); });
 
     /* ---- Nội dung ---- */
     function dictLink(word) {
@@ -24,8 +27,26 @@
       var full = [label, s.form].filter(Boolean).join(' · ');
       return full ? h('span', { class: 'tip-pos' }, full) : null;
     }
-    function head(word, ipa) {
-      return h('div', { class: 'tip-head' }, h('b', { lang: 'en' }, word),
+    function saveButton(id) {
+      if (!testId || !V || !id) return null;
+      var btn = h('button', { type: 'button', class: 'tip-save', data: { id: id } });
+      function paint() {
+        var on = !!I.store.vocab().saved[id];
+        btn.textContent = on ? '★ Đã lưu' : '☆ Lưu từ';
+        btn.title = on ? 'Bỏ khỏi Sổ từ' : 'Lưu vào Sổ từ để luyện ở trang Luyện từ';
+        btn.setAttribute('aria-pressed', String(on));
+      }
+      btn.addEventListener('click', function () {
+        var on = !I.store.vocab().saved[id];
+        I.store.updateVocab(function (v) { if (on) v.saved[id] = Date.now(); else delete v.saved[id]; });
+        paint();
+        I.dom.toast(on ? 'Đã lưu vào Sổ từ' : 'Đã bỏ khỏi Sổ từ');
+      });
+      paint();
+      return btn;
+    }
+    function head(word, ipa, id) {
+      return h('div', { class: 'tip-head' }, saveButton(id), h('b', { lang: 'en' }, word),
         ipa ? h('span', { class: 'tip-ipa' }, '/' + ipa + '/') : null);
     }
     function meaning(s, label) {
@@ -36,7 +57,8 @@
     }
     function wordView(word, entry, tok) {
       var senses = T.sensesAt(entry, passage.blocks[tok.block].plain, tok.start, tok.end);
-      return h('div', { class: 'tip-entry' }, head(word, entry.ipa), senses.map(function (x) {
+      var id = V && V.cardId(testId, 'w', keyOf.get(entry), entry.senses ? entry.senses.indexOf(senses[0].sense) : null);
+      return h('div', { class: 'tip-entry' }, head(word, entry.ipa, id), senses.map(function (x) {
         return meaning(Object.assign({ pos: entry.pos, form: entry.form }, x.sense), x.here ? '' : 'Ở chỗ khác trong bài');
       }));
     }
@@ -44,7 +66,7 @@
       var kids = [];
       if (tok.phrase) {
         var ph = tok.phrase;
-        kids.push(h('div', { class: 'tip-entry' }, head(ph.text, ph.ipa),
+        kids.push(h('div', { class: 'tip-entry' }, head(ph.text, ph.ipa, V && V.cardId(testId, 'p', ph.text)),
           meaning({ pos: ph.pos || 'phr', vi: ph.vi, note: ph.note })));
       }
       if (tok.t === 'n') {

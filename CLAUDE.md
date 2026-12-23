@@ -16,7 +16,11 @@ Website tĩnh: tải đề PDF và xem lời giải. **Không có chức năng l
 | `index.html`, `assets/js/home.js` | Trang chủ, danh sách đề |
 | `solution.html?id=<id>`, `assets/js/solution-page.js` | Trang lời giải. Câu hỏi chia tab theo nhóm, mỗi lần hiện 1 nhóm (các nhóm khác chỉ bị ẩn, nên lời giải / bản dịch đang mở vẫn giữ). Nhóm đang xem ghi vào địa chỉ trang: `solution.html?id=<id>#q8-13`. "Mở tất cả lời giải" chỉ áp dụng cho nhóm đang xem |
 | `assets/js/text.js` | Tách từ, tra glossary, tìm câu trích, đọc số. Dùng chung với script kiểm tra |
-| `assets/js/passage.js`, `tooltip.js` | Hiển thị bài đọc, tô vàng, tra từ |
+| `assets/js/passage.js`, `tooltip.js` | Hiển thị bài đọc, tô vàng, tra từ (khung tra từ có nút "☆ Lưu từ" vào Sổ từ) |
+| `vocab.html`, `assets/js/vocab-page.js` | Trang Luyện tập, 2 tab. **Từ mới** (`vocab.html?src=<id>` / `saved` / `all`): Sổ từ, thẻ ghi nhớ, trắc nghiệm nghĩa; từ lấy thẳng từ glossary của đề, không dùng đáp án. **Cấu trúc câu** (`&tab=struct`): mỗi cấu trúc 3 bước (điền vào câu trong bài, sắp xếp ô chữ, tự dịch Việt → Anh) rồi tự chấm; dữ liệu ở mục `structures` của đề |
+| `assets/js/vocab.js` | Dựng thẻ luyện từ từ glossary (mỗi thẻ kèm câu trong bài), lịch ôn, chọn nghĩa nhiễu. Dùng chung với script kiểm tra |
+| `assets/js/structures.js` | Đọc `structures` của đề, tìm câu trong bài chứa cấu trúc, chấm bài điền và bài sắp xếp. Dùng chung với script kiểm tra |
+| `assets/js/store.js` | Lưu trong trình duyệt: cỡ chữ, công tắc tra từ, độ rộng cột bài đọc, Sổ từ và tiến độ luyện từ / cấu trúc (`ielts:v1:vocab`) |
 | `assets/js/questions.js`, `explain.js` | Hiển thị câu hỏi, nút dịch, khung lời giải (tiêu đề "Câu N — Đáp án: …"; câu bằng chứng ghi kèm đoạn, tự tính từ vị trí câu trích trong bài; câu điền từ tự tô đáp án trong câu trích) |
 | `data/index.js` | Danh sách đề, mỗi đề 1 dòng. `date` = ngày của đề, hiện ở trang chủ. `release_solution: false` = khóa lời giải và nút dịch câu hỏi; tra từ và dịch từng câu trong bài đọc luôn mở; trang chủ gắn nhãn "Solution Not Released"; `true` thì nhãn xanh lá "Solution Released" |
 | `data/tests/<id>.js` | Dữ liệu một đề |
@@ -25,7 +29,7 @@ Website tĩnh: tải đề PDF và xem lời giải. **Không có chức năng l
 | `tools/stamp.js` | Lúc deploy, gắn `?v=<commit>` vào mọi file JS/CSS trong HTML để trình duyệt không dùng lẫn file cũ với file mới. Đừng tự viết `?v=` vào HTML. Thêm trang HTML mới thì trang phải thêm class `ready` vào body khi hiện xong (`dom.js` dựa vào đó để tự tải lại khi lỗi) |
 | `assets/icons/` | Favicon: `favicon.svg` (bản gốc, chữ IELTS vẽ bằng khối), `favicon-32.png` và `apple-touch-icon.png` (180px, góc vuông) xuất từ SVG bằng Chrome. Trang HTML mới thì chép 3 dòng `<link rel="icon"…>` từ `index.html` |
 | `tools/fixtures/all-types.js` | Đề mẫu tự viết, có đủ mọi dạng câu hỏi |
-| `.github/workflows/deploy.yml` | Push lên `main` → kiểm tra dữ liệu → deploy GitHub Pages. Repo public: không commit gì riêng tư |
+| `.github/workflows/deploy.yml` | Push lên `main` → kiểm tra dữ liệu → deploy GitHub Pages. Repo public: không commit gì riêng tư. Thêm trang HTML mới thì thêm tên file vào bước "Gom file của trang" |
 
 ## Dữ liệu một đề
 
@@ -101,6 +105,24 @@ phrases: [{ text: "came into her inheritance", pos: "idiom", vi: "nhận đượ
 
 - Không cần ghi đoạn nào: trang tự tìm câu trích trong bài và ghi "Đoạn C" (đề có chữ cái đầu đoạn) hoặc "Đoạn 3".
 - TRUE / YES: vì sao cùng ý. FALSE / NO: chỉ rõ chữ nào mâu thuẫn. NOT GIVEN: đoạn liên quan nhất là gì, thông tin nào bài không hề nhắc tới, bẫy ở đâu.
+
+### structures (không bắt buộc)
+
+Cấu trúc câu cho tab Cấu trúc câu, đặt trước `glossary`. Mỗi đề khoảng 8–12 cấu trúc đáng học, dùng được cho Writing.
+
+```js
+structures: [
+  { pattern: "A, let alone B", vi: "nghĩa tiếng Việt", note: "cách dùng, lỗi hay gặp",
+    blank: "let alone",            // phần bị che ở bước 1; phải nằm trong đúng 1 câu của bài
+    at: "…",                        // (tuỳ chọn) đoạn chữ để chọn câu khi `blank` có ở nhiều câu
+    arrange: { vi: "…", en: "câu mới, ngắn, dùng cấu trúc" },     // bước 2: sắp xếp ô chữ
+    translate: { vi: "…", en: "câu mẫu" } }                        // bước 3: tự dịch rồi so
+]
+```
+
+- Chỉ lấy câu trong bài đọc, không lấy câu hỏi hay đáp án. Với đề chưa release, tránh chọn câu bằng chứng của câu điền từ.
+- `pattern` chỉ dùng chữ tiếng Anh và ký hiệu (`+ S + V`, `V-ing`, `V3`): phông chữ của tiêu đề không có đủ dấu tiếng Việt.
+- `arrange.en` và `translate.en` là 2 câu khác nhau, không lấy lại câu trong bài.
 
 ## Quy trình thêm đề
 
