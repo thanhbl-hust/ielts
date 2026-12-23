@@ -25,10 +25,20 @@
 .font-btns { display: flex; }
 
 .tabs { display: none; }
-.panels { display: grid; grid-template-columns: 1fr 1fr; grid-row: 3; min-height: 0; }
+.panels { display: grid; grid-template-columns: minmax(0, var(--split, 50%)) 0 minmax(0, 1fr); grid-row: 3; min-height: 0; }
 .panel { position: relative; min-width: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 .panel-passage { background: var(--paper); border-right: 1px solid var(--line-2); }
 .panel-questions { padding: 20px clamp(16px, 2.4vw, 36px) 64px; }
+
+/* Thanh kéo nằm trên đường kẻ giữa hai cột (cột lưới rộng 0), vùng bấm rộng 12px. */
+.splitter { position: relative; z-index: 5; width: 12px; margin-left: -6px; cursor: col-resize; touch-action: none; }
+.splitter::before { content: ""; position: absolute; top: 0; bottom: 0; left: 5px; width: 2px; background: transparent; transition: background .15s; }
+.splitter::after { content: ""; position: absolute; top: 50%; left: 2px; width: 8px; height: 40px; margin-top: -20px; border: 1px solid var(--line-2); border-radius: 4px;
+  background: var(--paper) radial-gradient(circle, var(--ink-2) 1px, transparent 1.5px) center / 4px 6px repeat-y; }
+.splitter:hover::before, .splitter:focus-visible::before, .resizing .splitter::before { background: var(--accent); }
+.splitter:focus-visible { outline: none; }
+.splitter:focus-visible::after { box-shadow: 0 0 0 2px var(--accent); }
+.resizing, .resizing * { cursor: col-resize !important; user-select: none; }
 
 /* ---- Bài đọc ---- */
 .passage { max-width: 46em; margin: 0 auto; padding: 24px clamp(16px, 2.8vw, 44px) 48px; font: var(--reading)/1.65 var(--book); }
@@ -196,6 +206,7 @@ li.notes-line::before { content: "•"; position: absolute; left: .2em; }
   /* Hai panel chồng lên nhau để giữ vị trí cuộn khi đổi tab. */
   .panel { grid-area: 1 / 1; scrollbar-gutter: auto; }
   .panel-passage { border-right: 0; }
+  .splitter { display: none; }
   [data-tab="passage"] .panel-questions, [data-tab="questions"] .panel-passage { visibility: hidden; }
   .hl-back { display: inline-flex; }
   .tr-btn, .sol-btn { padding: 5px 11px; }

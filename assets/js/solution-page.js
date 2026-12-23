@@ -25,6 +25,39 @@
       h('p', {}, msg), h('a', { class: 'btn btn-primary', href: 'index.html' }, 'Về danh sách đề')));
   }
 
+  /* ---- Thanh kéo giữa hai cột (màn hình rộng): kéo chuột, phím mũi tên, bấm đúp để chia đôi ---- */
+  function resizable(prefs, lookup) {
+    var bar = $('splitter'), panels = bar.parentNode, MIN = 25, MAX = 75;
+    function set(pct) {
+      prefs.split = Math.round(Math.max(MIN, Math.min(MAX, pct)) * 10) / 10;
+      panels.style.setProperty('--split', prefs.split + '%');
+      bar.setAttribute('aria-valuenow', String(Math.round(prefs.split)));
+      bar.setAttribute('aria-valuetext', 'Bài đọc ' + Math.round(prefs.split) + '%, câu hỏi ' + Math.round(100 - prefs.split) + '%');
+    }
+    function done() { document.body.classList.remove('resizing'); I.store.savePrefs(prefs); }
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      bar.setPointerCapture(e.pointerId);
+      document.body.classList.add('resizing');
+      lookup.hide();
+    });
+    bar.addEventListener('pointermove', function (e) {
+      if (!bar.hasPointerCapture(e.pointerId)) return;
+      var r = panels.getBoundingClientRect();
+      set((e.clientX - r.left) / r.width * 100);
+    });
+    bar.addEventListener('lostpointercapture', done);
+    bar.addEventListener('dblclick', function () { set(50); I.store.savePrefs(prefs); });
+    bar.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 10 : 2, to = { ArrowLeft: prefs.split - step, ArrowRight: prefs.split + step, Home: MIN, End: MAX, Enter: 50 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      set(to); I.store.savePrefs(prefs);
+    });
+    set(prefs.split);
+  }
+
   function start(test) {
     var prefs = I.store.prefs(), narrow = matchMedia('(max-width: 899px)');
 
@@ -151,6 +184,7 @@
     $('font-up').addEventListener('click', function () { setFont(prefs.fontSize + 1); I.store.savePrefs(prefs); });
     setLookup(prefs.lookup);
     setFont(prefs.fontSize);
+    resizable(prefs, lookup);
     document.body.classList.add('ready');
   }
 })();
